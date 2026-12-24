@@ -1,0 +1,1135 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Профиль · Теория и практика ПГИ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#193448;font:14px/1.45 system-ui,Arial}header,nav,.row,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#102f42;color:white;padding:14px 3%;gap:16px}header strong{font-size:20px;letter-spacing:-.5px}header span{color:#a7c2ce}nav{margin-left:auto}button,select,input{font:inherit;color:inherit;cursor:pointer;border-radius:8px;border:1px solid #cedce2;background:white;padding:9px}button{font-weight:600}button:hover,select:hover{border-color:#139988}nav button{background:transparent;color:#dcebef;border:0;padding:9px 16px}nav .on{background:#285165;color:white}main{max-width:1720px;margin:auto;padding:18px 2.4%}h1{font-size:clamp(20px,2vw,29px);margin:0;letter-spacing:-.7px}h2{font-size:16px;margin:0 0 10px}p{margin:8px 0}.row{justify-content:space-between}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;margin-top:15px}section,aside,details,dialog{background:white;border:1px solid #dbe5e9;border-radius:14px;padding:16px;box-shadow:0 2px 5px #15364806}aside{align-self:start}small,.muted{color:#577183;font-size:12px}select{width:100%;margin:5px 0}input[type=range]{width:100%;accent-color:#08887e;padding:0;margin:10px 0 0}.layer{border-top:1px solid #e0e8ec;margin-top:13px;padding-top:12px}.layer select{width:49%;font-size:13px;padding:7px 3px}.primary{background:#087e75;color:white;border-color:#087e75}.wide{width:100%;margin-top:10px}.note{background:#edf7f6;color:#135e5a;border-radius:9px;padding:11px;margin-top:12px;font-size:13px}.legend{font-size:12px;margin-bottom:10px}.legend label{cursor:pointer;display:flex;align-items:center;gap:4px}.legend input{margin:0}.graph{overflow:auto}#plot{display:block;width:100%;min-width:1020px;touch-action:pan-x;cursor:crosshair}.chart{padding:14px;overflow:hidden}summary{font-weight:bold;cursor:pointer}details{margin:12px 0}dialog{max-width:min(670px,95vw);color:inherit;padding:24px}dialog::backdrop{background:#102f4277}b{font-weight:650}.val{color:#087e75;font-weight:bold;font-variant-numeric:tabular-nums}#readout{font-size:13px;min-height:24px;margin-top:7px}#feedback{line-height:1.6}.badge{background:#e2f3ed;color:#176c58;border-radius:20px;padding:5px 11px;font-size:12px}a{color:#087e75}button:disabled{opacity:.55} @media(max-width:1000px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}nav{margin:0}header span{display:none}.layer{margin-top:0}main{padding:12px}nav button{padding:8px}section{padding:10px}}
+
+.switch{display:inline-flex;background:#eaf0f3;border-radius:10px;padding:4px;gap:3px;flex-wrap:wrap}.switch button{border:0;background:transparent;color:#466375;padding:7px 12px;font-size:13px}.switch button[aria-pressed=true]{background:#087e75;color:white}.tempbox{border-block:1px solid #dce7eb;padding:10px 0;margin-bottom:12px}.tempbox p{font-size:13px;color:#456073;margin:7px 0 0}.tempbox label{cursor:pointer;font-weight:600;font-size:13px}.tempbox input{accent-color:#087e75}#compare{font-size:13px;margin:6px 0 10px;padding:8px;background:#eef7f6;border-radius:6px}#compare:empty{display:none}
+
+.builder label{cursor:pointer}.builder input[type=checkbox]{accent-color:#087e75;width:16px;height:16px;vertical-align:middle;margin:0 5px 0 0}.builder input[type=number]{width:93px;padding:6px;font-weight:600}.builder .layer{margin-top:11px;padding-top:10px}.builder select{width:100%;padding:6px}.builder .route{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:7px}.route button{margin-bottom:5px;padding:6px 12px}.builder .flow{color:#95501a;background:#fff4e8;padding:8px;border-radius:7px}.builder input[type=range]{margin:5px 0}.builder .row{gap:4px}.builder .pair{display:grid;grid-template-columns:1fr 82px;gap:9px;align-items:center}.builder .pair input[type=number]{width:100%}.builder .onhole{background:#fff1ec;color:#ac390d;border-color:#e1855f}.builder small{display:block}#place:not(:empty){padding:8px;background:#fff1ec;border-radius:8px;margin:6px 0;color:#993617}.builder h2{margin-bottom:4px}#actions .switch button{font-size:14px}.builder .layer:first-child{margin-top:0;padding-top:0;border:0}
+@media(min-width:1001px){.layout{grid-template-columns:292px minmax(0,1fr)}.chart{position:relative}}
+#toolsPaper,.paper .tempbox,.paper #legend,.paper #flowInfo,.paper #place,.paper #detail,.paper .chart>small{display:none}
+.paper #toolsPaper{display:block;border-top:1px solid #dce7eb;padding:9px 0}
+.paper #plot{touch-action:none;user-select:none;min-width:1080px}
+.paper #penTip{font-size:13px;margin-top:7px;color:#526d7d}
+.stat{display:grid;grid-template-columns:1fr auto;text-align:left;width:100%;font-size:13px;padding:7px 6px;border-color:transparent;gap:2px}
+.stat b{color:#087e75}.stat.selected{background:#edf7f6;border-color:#8ecdc5}.stat small{grid-column:1/-1;font-weight:400;font-size:11px}
+.paper #readout{font-variant-numeric:tabular-nums}
+.paper .graph{border:1px solid #e1e9ed;border-radius:7px}
+.paper #toolsPaper button{font-size:13px;padding:7px 11px}
+.paper #ink,.paper #cursor{pointer-events:none}
+@media(max-width:850px){.paper .graph{padding-bottom:24px;background:#e2ebef}.paper #toolsPaper .row{gap:4px}}
+#practice[hidden],#deck[hidden]{display:none}#openDeck.on{background:#285165;color:white}@media(max-width:650px){header{gap:8px}header nav{gap:2px}header nav button{font-size:13px;padding:8px 6px}}.builder .injectionRoutes select{width:100%;padding:7px}.injectionRoutes label{display:block;margin-top:7px}#openHole[hidden]{display:none}header nav{gap:4px}header nav button{padding:9px 11px}</style>
+<header><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#37c4af"/><path d="M9 5V29M25 5V29M16 4L20 10 13 15 21 20 15 25 17 30" stroke="#102f42" stroke-width="2" fill="none"/></svg><strong>Профиль</strong><span>Практикум по ПГИ</span><nav><button id="ohTab" onclick="showOpenHole()">Открытый ствол</button><button data-mode="0" onclick="showPractice(0)">Конструктор</button><button data-mode="2" onclick="showPractice(2)">Контрольная</button><button onclick="guide.showModal()">Справочник ↗</button></nav></header><div id="openHole" hidden></div><template id="ohTemplate"><style>
+:host{display:block;color:#193448;font:14px/1.45 system-ui,sans-serif}*{box-sizing:border-box}main{max-width:1780px;margin:auto;padding:18px 2.4%}.bar,.actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.bar{justify-content:space-between;margin-bottom:14px}h1{font-size:clamp(20px,2vw,29px);margin:0;letter-spacing:-.6px}button,select,input{font:inherit;border:1px solid #cad9df;border-radius:7px;padding:7px;color:inherit;background:white;max-width:100%}button,select{cursor:pointer}button{font-weight:600;font-size:13px}button:hover{border-color:#087e75}button:disabled{opacity:.5}.primary{background:#087e75;color:white;border-color:#087e75}
+#grid{display:grid;grid-template-columns:305px minmax(0,1fr);gap:14px;align-items:start}#grid.wide{grid-template-columns:100%}.wide aside{display:none}aside,section{border:1px solid #dae5ea;background:white;padding:14px;border-radius:14px;min-width:0}
+#beds{max-height:215px;overflow:auto;margin:9px 0}#beds button{display:grid;width:100%;grid-template-columns:10px 1fr auto;gap:7px;align-items:center;text-align:left;border:1px solid transparent;padding:6px}#beds button.sel{background:#ecf8f5;border-color:#96cec4}i{height:19px;border-radius:3px}small,#info{color:#577183;font-size:12px}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.inputs label{font-size:12px;display:flex;flex-direction:column;justify-content:flex-end}.inputs input,.inputs select{width:100%;font-size:14px}details{margin-top:11px;padding-top:10px;border-top:1px solid #e0eaef}summary{font-weight:600;cursor:pointer}.both{grid-column:1/-1}.chip{padding:7px 10px;background:#e8f5f2;color:#126960;border-radius:8px;font-size:12px}#msg:empty{display:none}#msg{background:#fff0dc;color:#923d11;padding:10px;margin-bottom:10px;border-radius:8px}#scroll{overflow:auto;border:1px solid #dae5ea;border-radius:8px}#sheet{min-width:960px;position:relative;user-select:none}canvas{display:block;width:100%;height:clamp(510px,67vh,850px);cursor:crosshair}#hair{position:absolute;left:0;right:0;height:1px;background:#183c54aa;pointer-events:none}#read{font-size:13px;font-variant-numeric:tabular-nums;min-height:44px;margin-top:8px}#settings .inputs{grid-template-columns:1fr}#settings .processing{display:grid;grid-template-columns:1fr 66px 66px;gap:4px;align-items:center;font-size:12px;margin-top:6px}#props{margin:10px 0;line-height:1.7}#badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}#badges label{cursor:pointer;font-size:12px}input[type=checkbox]{accent-color:#087e75;vertical-align:middle}
+@media(max-width:1000px){#grid{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}#settings{grid-column:1/-1}main{padding:10px}}@media(max-width:580px){aside{display:block}.bar{gap:10px}}
+</style>
+<main><div class="bar"><h1>Открытый ствол</h1><div class="actions"><button id="panel">Панель модели</button><button id="random">Случайный разрез</button><button id="restore">Исходный пример</button><button id="upload">Открыть JSON</button><input type="file" id="file" accept=".json" hidden><button id="save">Сохранить JSON</button><button class="primary" id="las">Экспорт LAS</button></div></div>
+<div id="msg" role="alert"></div><div id="grid"><aside><div><b>Пласты</b><div id="beds"></div><div class="actions"><button id="add">+ Пласт</button><button id="split">Разделить</button><button id="remove">Удалить</button></div></div>
+<div><div id="editor" class="inputs"></div><div class="actions"><button id="water">ρв для всех</button><button id="undo">↶ Отменить</button></div><div class="chip" id="props"></div></div><div id="settings"></div></aside>
+<section><div class="bar"><div><b>Синтетические кривые</b><br><span id="info"></span></div><div class="actions"><label><input id="ideal" type="checkbox"> Без обработки</label><button id="out">−</button><button id="full">Весь интервал</button><button id="in">+</button></div></div>
+<div id="badges"></div><div id="scroll"><div id="sheet"><canvas id="plot" aria-label="Каротажный планшет открытого ствола"></canvas><div id="hair" hidden></div></div></div>
+<div id="read"></div><small>Выбери пласт в колонке литологии. Колесо меняет масштаб, перетаскивание перемещает разрез. На электрических дорожках пунктир показывает УЭС пласта.</small>
+<details><summary>О модели SynthApp</summary><p>ГК рассчитывается по составу скелета. ГГК-П, НК и АК учитывают доли минералов, воды и нефти. Глинистость задана в процентах твёрдой фазы. Для ПС используется коэффициент 70 мВ и порог проницаемости.</p><p>УЭС задаётся вручную или рассчитывается по Арчи — Дахнову. Для ПЗ и двух ГЗ использованы учебные отклики SynthApp на границы и многослойные разрезы. Шкала сопротивлений логарифмическая. Влияние диаметра ствола и проникновения не моделируется. Диаметр сохраняется в LAS.</p><p>«Без обработки» показывает исходные кривые. В LAS записываются обработанные кривые и параметры модели. JSON содержит только данные открытого ствола.</p></details>
+</section></div></main></template>
+<main id="practice"><div class="row"><h1 id="title"></h1><div id="actions" class="row"></div></div>
+<div class="layout"><aside id="controls"></aside><div><section class="chart"><div class="row"><h2>Каротажная диаграмма</h2><span class="badge" id="balance"></span></div><div id="toolsPaper"></div><div class="tempbox"><div class="row"><b>Учебная термограмма</b><label><input type="checkbox" onchange="delta=this.checked;draw()"> ΔT относительно геотермы</label></div><p id="hint"></p></div><div class="legend" id="legend"></div><div id="flowInfo"></div><div id="place"></div><div class="graph"><svg id="plot" viewBox="0 0 1220 560"></svg></div><div id="readout"></div><div id="compare"></div><small>Веди курсор по глубине или коснись диаграммы. Значения растут вправо. Расход вверх положительный.</small></section><div id="detail"></div></div></div></main>
+<dialog id="guide"><button style="float:right" onclick="guide.close()">Закрыть</button><h2>Как построить кривые на бумаге</h2>
+<p><b>1. Расходомер.</b> Начни с нуля под нижним пластом. Иди снизу вверх. Прибавляй приток, вычитай поглощение. В перфорации рисуй наклон, между пластами — вертикаль. При +60 снизу и +40 посередине выше получится +100 м³/сут. При закачке здесь Q отрицателен. Если на занятии используют модуль, отрази отрицательную часть вправо.</p>
+<p><b>2. Термоанемометр.</b> Показан относительный перегрев датчика. Читаем снизу вверх. По всей толщине работающего пласта перегрев линейно уменьшается. Выше кровли он восстанавливается по экспоненте с условной длиной 9 м. Предельное значение ниже исходного, поскольку поток в стволе сохраняется. Чем больше суммарный расход, тем ниже этот уровень. Отдельный дефект добавляет локальную аномалию. Это схема для построения кривой от руки.</p>
+<p><b>3. Состав.</b> Двигайся по потоку. При смешении 40 м³/сут нефти и 20 м³/сут воды получишь 33% воды. При отборе части однородной смеси состав оставшегося потока сохраняется. Влагомер здесь показывает объёмную долю воды в стволе. Резистивиметр реагирует на проводимость среды. Минерализованная вода повышает проводимость, газ и нефть плохо проводят ток. Удельная электропроводность σ растёт вправо. Шкала логарифмическая, от 1 до 10 000 мСм/м. Зависимость от доли воды условная. Важны минерализация и непрерывность водной фазы.</p>
+<p><b>4. Плотномер и барометр.</b> Приняты ρ воды 1030, нефти 820, газа 110 кг/м³. На вертикальном участке ΔP ≈ ρgΔz. Для 100 м воды прибавь около 1,01 МПа. Давление непрерывно, меняется наклон. Трение опущено.</p>
+<p><b>5. Термометрия.</b> Каждый пласт даёт одинаковый приток на метр по всей толщине. Состав и температура поступающего флюида постоянны от подошвы до кровли. За основу берётся геотерма в середине пласта. Для нефти и воды оставлены учебные поправки +1,8 °C и +0,9 °C. Для газа коэффициент фиксирован и равен −2,5 °C/МПа относительно положительной депрессии. В этой задаче принята условная линейная зависимость ΔP = Q / J при J = 20 м³/(сут·МПа). Для 60 м³/сут получается 3 МПа и охлаждение на 7,5 °C до смешения. Используется расход источника, а не суммарный расход ствола. Кривая барометрии показывает давление в стволе отдельно.</p>
+<p>Если снизу ничего не поступает, температура в первом работающем пласте постоянна. В следующем пласте к потоку снизу добавляется приток с собственной температурой после дросселирования. На кровле T = (Q₁T₁ + Q₂T₂)/(Q₁ + Q₂). Внутри пласта соединяем вход и выход прямой. В добывающей скважине температура первого притока определяется дросселированием даже при высоком дебите. При местном расходе от 100 м³/сут между притоками T постоянна. В нагнетательной скважине при суммарной закачке свыше 100 м³/сут T постоянна до подошвы нижнего интервала обмена со стволом. Ниже потока линия идёт по геотерме, кроме участков заколонного движения. На шкале ΔT она наклонная, поскольку геотерма меняется с глубиной. При закачке вода поступает сверху с температурой 53 °C. В нагнетательной скважине рабочая термограмма вертикальна от кровли до подошвы каждого пласта, включая пласты с заколонным перетоком. Между соседними пластами температура меняется по одной экспоненте. Если в промежутке есть дефект колонны, он задаёт дополнительную точку перехода. В режиме ΔT из постоянной температуры вычитается меняющаяся с глубиной геотерма.</p>
+<p><b>6. Переток между пластами.</b> В режиме «Через перфорацию» выбери сначала источник, затем пласт, через который оба флюида попадают в ствол. Для III → II перфорация III закрыта. Если III даёт 30 м³/сут воды за колонной, а II даёт 50 м³/сут нефти, через перфорацию II поступает 80 м³/сут смеси с 37,5% воды. Собственный приток II можно отключить. В режиме «Без выхода в ствол» перфорации обоих пластов закрыты. В нагнетательной скважине выбери «Через перфорацию», укажи входной пласт и отметь один или два принимающих пласта. Собственная приёмистость входного пласта и расходы по каналам суммируются. Например, при 30 м³/сут в I и перетоках 20 во II и 10 в III через перфорацию I проходит 60 м³/сут. На II и III нет дополнительных ступеней расхода в стволе. Для независимого перетока выбери «Без связи со стволом».</p>
+<p><b>7. Дефект колонны.</b> Чтобы пласт работал через негерметичность, включи «Дефект колонны» и выбери пласт в списке под глубиной. Красная линия обозначает канал между пластом и отверстием. В добывающей скважине задай состав притока в этом же блоке. В нагнетательной вода идёт в обратном направлении. Перфорация выбранного пласта автоматически закрывается. После отключения связи восстанавливаются прежние настройки перфорации. Теплообмен в канале показан приближённо. Переток между двумя пластами можно включить независимо. Задай глубину числом или нажми «Указать на диаграмме» и коснись нужной отметки. В добывающей скважине через отверстие поступает выбранный флюид, в нагнетательной уходит вода. При совпадении с перфорацией расходомер показывает суммарный обмен.</p>
+<p><b>8. Долгая статика.</b> Заданные расходы описывают работу до остановки. В центре работающего пласта отклонение от геотермы максимально. Чем выше местный расход, тем дальше вершина купола от геотермы. В учебной схеме для добычи купола направлены вправо, для холодной закачки — влево. Учитываются оба конца перетока и пласт, связанный с дефектом. Между крайними работавшими пластами остаётся небольшое отклонение от геотермы. Оно плавно исчезает за их пределами. Один лишь проход потока мимо пласта купола не создаёт. Для сравнения отключи рабочую кривую и включи ΔT.</p>
+<p><b>9. Шумометрия.</b> На открытой работающей перфорации видны частые резкие колебания с большим размахом. Вдоль всего заколонного перетока колебания реже и слабее, даже если расход в стволе равен нулю. Дефект даёт узкий всплеск. Движение по стволу создаёт слабый фон. Это учебная кривая в условных единицах.</p>
+<p><b>10. Барботаж.</b> В примере II пласт даёт 4 м³/сут газа, III даёт 40 м³/сут нефти. Выше II пузырьки вызывают краткие провалы плотности и колебания расходомера, термоанемометра и шумомера. Без воды влагомер остаётся на нуле, проводимость низкая. Давление рассчитано интегрированием плотности. Средняя температура отражает смешение и охлаждение газа. Условие для иллюстрации — более 50% нефти и до 20% газа по расходу. Это условный порог, флуктуации изображены по глубине для одного прохода.</p>
+<p><b>11. НКТ.</b> Прибор идёт внутри трубы, затем в колонне. Скорость v = Q/S, где Q выражен в м³/с. Пунктир показывает расчётный поток между НКТ и колонной. При добыче флюид из перфораций выше башмака идёт вниз до входа в трубу, соединяется с притоком снизу и поднимается. При закачке направления обратные. Сравни скорости и расходы переключателем. В учебной модели НКТ влияют только на расходомер и термоанемометр. Остальные кривые рассчитываются как для скважины без НКТ. Наружный диаметр трубы принят на 11 мм больше внутреннего.</p>
+<p class="muted">Модель вертикальной скважины. Расходы заданы при скважинных условиях. Скольжение фаз, изменение объёма газа и порог прибора опущены. Неподвижные участки условно заполнены водой. Насыщение породы по доле воды в стволе однозначно не определяется.</p>
+<p>По материалам «кривые(2)» и «Книги(2)», рис. 5.3, 5.7, 5.9, 5.14–5.17. Дополнительно <a href="https://www.slb.com/resource-library/oilfield-review/defining-series/defining-production-logging" target="_blank">SLB</a> · <a target="_blank" href="https://rags.ru/documents/prod/metodicheskie-ukazaniya/1/rukov.html">Методические указания, раздел 4</a>.</p></dialog>
+<script>
+const $=id=>document.getElementById(id), names=['Нефть','Вода','Газ','Нефть + вода'], depths=[30,80,130], roman=['I','II','III'], geo=z=>60+.03*z, fmt=x=>Number(x.toFixed(2)).toString().replace('.',','), signed=x=>(x>0?'+':'')+fmt(x)
+let delta=false,via=true
+
+function cap(w,g){return 820*2000*(1-w-g)+1030*4100*w+110*2400*g}
+const gasK=-2.5, productivity=20
+function effect(i,rate){
+let [w,g]=fluid(i)
+return 1.8*(1-w-g)+.9*w+gasK*g*Math.abs(rate)/productivity
+}
+const cases=[
+['Добыча нефти и воды',[30,50,40],[0,0,1]],
+['Холодная закачка',[-60,-40,-20]],
+['Газ и подошвенная вода',[70,0,20],[2,0,1]],
+['За колонной III → I',[0,0,0],null,7],
+['За колонной I → III',[0,0,0],null,8],
+['Нефть · 100 м³/сут',[0,0,100],[0,0,0]],
+['Приток через дефект',[35,20,0],[0,0,1],1],
+['Утечка при закачке',[-40,-30,0],null,2],
+['III → II и добыча из I',[45,0,0],[0,1,1],3],
+['II → III и закачка в I',[-55,0,0],null,4],
+['Полный покой',[0,0,0]],
+['Три разных флюида',[20,40,45],[2,0,1]],
+['Слабый приток воды',[80,5,10],[0,1,0]],
+['Только нефть',[0,40,0],[0,0,0]],
+['Только газ',[0,40,0],[0,2,0]],
+['Газ над тёплой нефтью',[0,5,90],[0,2,0]],
+['Нефть над газом',[0,5,90],[0,0,2]],
+['За колонной III → II',[0,0,0],null,3],
+['За колонной II → III',[0,0,0],null,4],
+['За колонной II → I',[0,0,0],null,5],
+['За колонной I → II',[0,0,0],null,6],
+['Вода · 100 м³/сут',[0,0,100]],
+['Сумма 60 + 40 м³/сут',[0,40,60],[0,0,1]],['III через II',[0,50,0],[0,0,1],3,true]]
+let k=0,q,f,path,quiz=0,shown=true,task=0,score=0,total=0,zcur=55,visible=[true,true,true],water=[50,50,50],leak=30
+let linkLayer=-1,kind=1,hole=false,hz=105,hq=30,hfluid=1,picking=false,saved=null,route=[1,0]
+let bubbles=false,tubing=false,shoe=60,boreID=62,speedMode=true
+function preset(which){
+ kind=1;resetWell()
+ bubbles=which===1;tubing=which===2
+ q=bubbles?[25,4,40]:[30,50,40];f=bubbles?[0,2,0]:[0,0,1]
+ zcur=50;render()
+}
+function equipment(){
+ if(quiz)return ''
+ let html=kind<0?'':'<div class="layer"><b>Сценарии добычи</b><div class="row"><button onclick="preset(1)">Барботаж</button><button onclick="preset(2)">НКТ ниже I</button></div><small>Пример заменит текущие настройки.</small></div>'
+ if(kind>0)html+='<div class="layer"><label><input type="checkbox" '+(bubbles?'checked':'')+' onchange="bubbles=this.checked;render()"> Барботаж газа в нефти</label><small id="bubbleInfo"></small></div>'
+ html+='<div class="layer"><label><input type="checkbox" '+(tubing?'checked':'')+' onchange="tubing=this.checked;render()"> НКТ</label>'
+ if(tubing)html+='<div class="row"><b>Башмак</b><span id="shoeValue"></span></div><input aria-label="Глубина башмака" type="range" min="1" max="160" step="1" value="'+shoe+'" oninput="shoe=+this.value;zcur=shoe;draw()"><label>Внутренний Ø НКТ, мм'+sel(['50','62','76'],[50,62,76].indexOf(boreID),'boreID=[50,62,76][+this.value];draw()')+'</label><small>Внутренний Ø колонны 130 мм</small><label>Расходомер'+sel(['Скорость, м/с','Объёмный расход, м³/сут'],speedMode?0:1,'speedMode=+this.value===0;draw()')+'</label>'
+ return html+'</div>'
+}
+let split=null
+function splitOn(){return kind<0&&split!==null}
+function branches(){
+ if(!splitOn())return []
+ return split.flows.map((rate,to)=>({to,rate})).filter(b=>b.rate>0&&b.to!==split.from)
+}
+function branchTotal(){return branches().reduce((v,b)=>v+b.rate,0)}
+function splitSummary(){
+ const i=split.from,own=Math.abs(q[i])
+ return 'Перфорация '+roman[i]+' · '+(own+branchTotal())+' м³/сут<br>В пласт '+roman[i]+' — '+own+branches().map(b=>'<br>За колонной '+roman[i]+' → '+roman[b.to]+' — '+b.rate).join('')+'<br><small>Все расходы в м³/сут</small>'
+}
+function setSplitSource(i){
+ if(linked()&&linkLayer===i)i=(i+1)%3
+ const prev=split
+ split={from:i,flows:depths.map((_,j)=>j===i?0:prev&&prev.from!==j?prev.flows[j]:20)}
+ path=0;render()
+}
+function configureTransfer(n){
+ split=null;path=0
+ if(n===1){setSplitSource(0);return}
+ if(n===2)chooseRoute(0,route[0])
+ else render()
+}
+function injectionPanel(){
+ const modeIndex=splitOn()?1:path?2:0
+ let out='<div class="layer injectionRoutes"><b>Переток за колонной</b>'+sel(['Нет перетока','Через перфорацию','Без связи со стволом'],modeIndex,'configureTransfer(+this.value)')
+ if(splitOn()){
+  const i=split.from
+  out+='<label>Вход воды через пласт<select onchange="setSplitSource(+this.value)">'+roman.map((r,j)=>'<option value="'+j+'" '+(i===j?'selected ':'')+(linked()&&linkLayer===j?'disabled':'')+'>'+r+' · '+(2000+depths[j])+' м</option>').join('')+'</select></label><small>Собственный приём задай в блоке пластов. Отметь получателей и задай расходы по каналам.</small>'
+  for(let j=0;j<3;j++)if(i!==j){
+   const r=split.flows[j]
+   out+='<label><input type="checkbox" '+(r?'checked':'')+' onchange="split.flows['+j+']=this.checked?20:0;render()"> '+roman[i]+' → '+roman[j]+' · м³/сут</label>'
+   if(r)out+=meter('branch'+j,r,'split.flows['+j+']=+this.value',150)
+  }
+  out+='<div class="note" id="splitBalance"></div>'
+ }else if(path)out+=transferPanel()
+ return out+'</div>'
+}
+function resetWell(){
+split=null
+bubbles=tubing=false;shoe=60;boreID=62;speedMode=true
+via=true;q=[30,50,40].map(v=>v*kind);f=[0,0,1];water=[50,50,50];path=0;leak=30;route=[2,1];hole=false;hz=105;hq=30;hfluid=1;linkLayer=-1;picking=false;zcur=55;render()
+}
+function wellType(n){if(kind!==n){path=0;split=null}kind=n;q=q.map(v=>kind*Math.abs(v));picking=false;render()}
+function load(i){
+split=null
+bubbles=tubing=false;
+k=+i;let c=cases[k];q=c[1].slice();f=(c[2]||[1,1,1]).slice();let code=c[3]||0
+via=!!c[4];kind=q.some(v=>v<0)||code===2?-1:1;path=code>=3?code:0;hole=code===1||code===2;hz=105;hq=30;hfluid=1;linkLayer=-1;route=(pairs[path]||[1,0]).slice();water=[50,50,50];leak=30;shown=!quiz;picking=false;render()
+}
+let refreshOpenHole
+function showOpenHole(){
+ $('practice').hidden=true;$('openHole').hidden=false
+ $('ohTab').classList.add('on')
+ document.querySelectorAll('nav button[data-mode]').forEach(b=>b.classList.remove('on'))
+ if(!refreshOpenHole)refreshOpenHole=initOpenHole()
+ refreshOpenHole()
+}
+function closeOpenHole(){
+ $('openHole').hidden=true;$('ohTab').classList.remove('on')
+}
+function initOpenHole(){
+ const CONFIG={"base": {"version": 10, "minerals": {"Кварц": {"rho": 2.65, "dt": 182.0, "nphi": -3.0, "gr": 20.0}, "Кальцит": {"rho": 2.71, "dt": 156.0, "nphi": 0.0, "gr": 15.0}, "Доломит": {"rho": 2.87, "dt": 143.0, "nphi": 2.0, "gr": 15.0}, "Ангидрит": {"rho": 2.98, "dt": 164.0, "nphi": -1.0, "gr": 10.0}, "Галит": {"rho": 2.04, "dt": 220.0, "nphi": -3.0, "gr": 5.0}, "Глинистый компонент": {"rho": 2.6, "dt": 300.0, "nphi": 35.0, "gr": 120.0}}, "layers": [{"top": 990, "bottom": 1000, "lithology": "Глина", "porosity": 8, "permeability": 0.01, "clay": 100, "oil": 0.0, "rw": 0.1, "mode": "manual", "resistivity": 2}, {"top": 1000, "bottom": 1012, "lithology": "Песчаник", "porosity": 20, "permeability": 150, "clay": 5, "oil": 50, "rw": 0.1, "mode": "archie", "resistivity": 2.0}, {"top": 1012, "bottom": 1016, "lithology": "Глина", "porosity": 8, "permeability": 0.01, "clay": 100, "oil": 0.0, "rw": 0.1, "mode": "manual", "resistivity": 2}, {"top": 1016, "bottom": 1022, "lithology": "Известняк", "porosity": 12, "permeability": 20, "clay": 0, "oil": 0, "rw": 0.1, "mode": "archie", "resistivity": 2.0}, {"top": 1022, "bottom": 1030, "lithology": "Глина", "porosity": 8, "permeability": 0.01, "clay": 100, "oil": 0.0, "rw": 0.1, "mode": "manual", "resistivity": 2}], "settings": {"start": 990.0, "end": 1030.0, "step": 0.1, "diameter": 216.0, "rmf": 1.0, "baseline": 0.0, "sp_perm_cutoff": 0.1, "probe_length": 1.0, "gz_length": 1.0, "rho_w": 1.0, "rho_o": 0.85, "dt_w": 620.0, "dt_o": 780.0, "hi_w": 1.0, "hi_o": 0.95, "a": 1.0, "m": 2.0, "n": 2.0, "gr_sigma": 0.4, "gr_noise": 1.0, "sp_sigma": 0.8, "sp_noise": 0.5, "pz_sigma": 0.0, "pz_noise": 0.0, "gz_seq_sigma": 0.0, "gz_seq_noise": 0.0, "gz_rev_sigma": 0.0, "gz_rev_noise": 0.0, "rhob_sigma": 0.3, "rhob_noise": 0.01, "nphi_sigma": 0.3, "nphi_noise": 0.5, "dt_sigma": 0.3, "dt_noise": 2.0, "seed": 42.0, "auto_interval": true, "sp_correction": true}}, "lith": {"Песчаник": {"mineral": "Кварц", "color": "#e8c872", "template": {"porosity": 20, "permeability": 100, "clay": 5, "mode": "archie", "resistivity": 10}}, "Алевролит": {"mineral": "Кварц", "color": "#c9b37a", "template": {"porosity": 14, "permeability": 5, "clay": 35, "mode": "archie", "resistivity": 5}}, "Глина": {"mineral": "Кварц", "color": "#8fa9a0", "template": {"porosity": 8, "permeability": 0.01, "clay": 100, "mode": "manual", "resistivity": 2}}, "Известняк": {"mineral": "Кальцит", "color": "#9ec5e8", "template": {"porosity": 10, "permeability": 10, "clay": 0, "mode": "archie", "resistivity": 50}}, "Доломит": {"mineral": "Доломит", "color": "#b9a6d6", "template": {"porosity": 8, "permeability": 5, "clay": 0, "mode": "archie", "resistivity": 80}}, "Ангидрит": {"mineral": "Ангидрит", "color": "#e6a6c7", "template": {"porosity": 1, "permeability": 0.001, "clay": 0, "mode": "manual", "resistivity": 1000}}, "Каменная соль": {"mineral": "Галит", "color": "#f2f2f2", "template": {"porosity": 0, "permeability": 0.0, "clay": 0, "mode": "manual", "resistivity": 5000}}}, "groups": {"Интервал": [["start", "Начало, м", 990.0], ["end", "Конец, м", 1030.0], ["step", "Шаг, м", 0.1]], "Скважина и зонды": [["diameter", "Диаметр скважины, мм", 216.0], ["rmf", "УЭС фильтрата, Ом·м", 1.0], ["baseline", "Линия глин ПС, мВ", 0.0], ["sp_perm_cutoff", "ПС: k ниже, мД → линия глин", 0.1], ["probe_length", "Длина ПЗ AM, м", 1.0], ["gz_length", "Длина ГЗ AO, м", 1.0]], "Флюиды и Арчи": [["rho_w", "Плотность воды, г/см³", 1.0], ["rho_o", "Плотность нефти, г/см³", 0.85], ["dt_w", "Δt воды, мкс/м", 620.0], ["dt_o", "Δt нефти, мкс/м", 780.0], ["hi_w", "Водородный индекс воды", 1.0], ["hi_o", "Водородный индекс нефти", 0.95], ["a", "Арчи: a", 1.0], ["m", "Арчи: m", 2.0], ["n", "Арчи: n", 2.0]]}, "curves": [["gr", "ГК", "API", "GR", "#237a32"], ["sp", "ПС", "мВ", "SP", "#2464aa"], ["pz", "ПЗ", "Ом·м", "PZ_APP", "#922b72"], ["gz_seq", "ГЗ послед.", "Ом·м", "GZ_SEQ", "#c0392b"], ["gz_rev", "ГЗ обращ.", "Ом·м", "GZ_REV", "#1f77b4"], ["rhob", "ГГК-П", "г/см³", "RHOB", "#b5651d"], ["nphi", "НК", "%", "NPHI", "#2a9d8f"], ["dt", "АК", "мкс/м", "DT", "#6c4f9c"]], "cols": [["rho", "ρ, г/см³"], ["dt", "Δt, мкс/м"], ["nphi", "НК, %"], ["gr", "ГК, API"]]}
+const {lith,base,groups,curves,cols}=CONFIG
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),H=(a,b)=>2/(1/a+1/b)
+function check(ok,msg){if(!ok)throw Error(msg)}
+function rock(l,s,m){
+ const f=l.porosity/100,c=l.clay/100,o=l.oil/100
+ const mix=k=>(1-c)*m[lith[l.lithology].mineral][k]+c*m['Глинистый компонент'][k]
+ const fluid=k=>s[k+'_w']*(1-o)+s[k+'_o']*o
+ const rt=l.mode==='archie'?s.a*l.rw/(f**s.m*(1-o)**s.n):l.resistivity
+ check(rt>0&&Number.isFinite(rt),'Проверь УЭС, пористость и насыщение для расчёта по Арчи.')
+ return {rt,gr:mix('gr'),sp:s.baseline-(l.permeability<s.sp_perm_cutoff?0:s.sp_correction?1-c:1)*70*Math.log10(s.rmf/l.rw),rhob:(1-f)*mix('rho')+f*fluid('rho'),nphi:(1-f)*mix('nphi')+100*f*fluid('hi'),dt:(1-f)*mix('dt')+f*fluid('dt'),phi:l.porosity,vcl:l.clay,oil:l.oil}
+}
+function spline(points){
+ const x=[],y=[],m=[],d=[],h=[]
+ for(const [a,b] of points){
+  if(a===x.at(-1)){y[y.length-1]=(y.at(-1)+Math.log(b))/2;continue}
+  x.push(a);y.push(Math.log(b))
+ }
+ const n=x.length-1
+ for(let i=0;i<n;i++){h[i]=x[i+1]-x[i];d[i]=(y[i+1]-y[i])/h[i]}
+ function edge(i,j){
+  const a=((2*h[i]+h[j])*d[i]-h[i]*d[j])/(h[i]+h[j])
+  return a*d[i]<=0?0:d[i]*d[j]<=0&&Math.abs(a)>3*Math.abs(d[i])?3*d[i]:a
+ }
+ m[0]=edge(0,1);m[n]=edge(n-1,n-2)
+ for(let i=1;i<n;i++){
+  const p=2*h[i]+h[i-1],q=h[i]+2*h[i-1]
+  m[i]=d[i]*d[i-1]<=0?0:(p+q)/(p/d[i-1]+q/d[i])
+ }
+ return z=>{
+  let i=0;while(i<n-1&&z>x[i+1])i++
+  const t=clamp((z-x[i])/h[i]),v=1-t
+  return Math.exp(v*v*((1+2*t)*y[i]+t*h[i]*m[i])+t*t*((1+2*v)*y[i+1]-v*h[i]*m[i+1]))
+ }
+}
+function tr(x,l,r,a,b){let t=clamp((x-l)/(r-l));t=t*t*(3-2*t);return Math.exp((1-t)*Math.log(a)+t*Math.log(b))}
+function bound(z,b,u,l,L,p){
+ const x=z-b,h=H(u,l)
+ if(p)return h+((x<0?u:l)-h)*Math.expm1(-4*clamp((Math.abs(x)-L/2)/(4.5*L)))/Math.expm1(-4)
+ return x<0?tr(x,-1.5*L,0,u,h*u/l):x<L?h:tr(x,L,3*L,h,l)
+}
+function probe(g,L,k){
+ const p=k==='pz',rev=k==='gz_rev',n=g.length
+ if(n===1)return ()=>g[0].r
+ const fn=g.map(({a,b,r},i)=>{
+  if(!i||i===n-1){
+   const x=i?a:b,u=i?g[i-1].r:r,l=i?r:g[1].r
+   return z=>rev?bound(2*x-z,x,l,u,L,p):bound(z,x,u,l,L,p)
+  }
+  const u=g[rev?i+1:i-1].r,l=g[rev?i-1:i+1].r,h=b-a,U=H(u,r),D=H(l,r)
+  if(p&&h<=L)return spline([[a-5*L,u],[a-L/2,U],[b-L/2,U*u/r],[a+L/2,D*l/r],[b+L/2,D],[b+5*L,l]])
+  return z=>{
+   if(rev)z=a+b-z
+   if(p||h>L&&h<5*L)return bound(z,a,u,r,L,p)*bound(z,b,r,l,L,p)/r
+   const q=b-z
+   if(q< -L)return tr(q,-3*L,-L,l,D)
+   if(q>=h)return tr(q,h,h+1.5*L,U*u/r,u)
+   if(h<=L)return q<h-L?tr(q,-L,h-L,D,D*l/r):q<0?D*l/r:tr(q,0,h,D,U)
+   return q<0?D:q<=1.5*L?tr(q,0,1.5*L,D*r/l,r):q<h-3*L?r:q<h-L?tr(q,h-3*L,h-L,r,U):U
+  }
+ })
+ if(n<4)return fn[n-2]
+ return z=>{
+  let sum=0,w=0
+  for(let i=0;i<n;i++){
+   const x=Math.max(g[i].a-z,z-g[i].b,0)/L
+   if(x>12)continue
+   const v=Math.exp(-x*x);sum+=v*Math.log(fn[i](z));w+=v
+  }
+  return Math.exp(sum/w)
+ }
+}
+function smooth(a,sig){
+ if(!sig)return a.slice()
+ const r=Math.ceil(4*sig),n=a.length
+ check(r<=20000,'Слишком большое сглаживание.')
+ const w=Array.from({length:r+1},(_,i)=>Math.exp(-.5*(i/sig)**2)),sum=w.reduce((x,y)=>x+2*y,0)-1
+ return a.map((v,i)=>{for(let j=1;j<=r;j++)v+=w[j]*(a[Math.max(0,i-j)]+a[Math.min(n-1,i+j)]);return v/sum})
+}
+function simulate(model){
+ const {settings:s,layers:b,minerals:m}=model
+ check(b.length>0,'Нужен хотя бы один пласт.')
+ for(const [k,v] of Object.entries(base.settings))check(typeof v==='boolean'?typeof s[k]==='boolean':Number.isFinite(s[k]),'Проверь параметры модели.')
+ for(const k of Object.keys(base.minerals))check(cols.every(([c])=>Number.isFinite(m[k][c]))&&m[k].rho>0&&m[k].dt>0&&m[k].gr>=0,'Проверь свойства минералов.')
+ for(let i=0;i<b.length;i++){
+  let l=b[i]
+  check(Object.hasOwn(lith,l.lithology)&&['archie','manual'].includes(l.mode)&&['top','bottom','porosity','clay','oil','permeability','rw','resistivity'].every(k=>Number.isFinite(l[k]))&&l.bottom>l.top&&l.rw>0&&l.permeability>=0&&[l.porosity,l.oil,l.clay].every(v=>v>=0&&v<=100),'Проверь свойства пласта '+(i+1))
+  if(i)check(Math.abs(l.top-b[i-1].bottom)<1e-6,'Проверь смежные границы.')
+ }
+ if(s.auto_interval){s.start=b[0].top;s.end=b.at(-1).bottom}
+ check(s.start>=b[0].top&&s.end<=b.at(-1).bottom&&s.end>s.start,'Интервал записи должен быть внутри разреза.')
+ check(['a','m','n','step','diameter','probe_length','gz_length','rmf','dt_w','dt_o','rho_w','rho_o'].every(k=>s[k]>0)&&s.seed>=0&&Number.isInteger(s.seed)&&s.sp_perm_cutoff>=0&&s.hi_o>=0&&s.hi_w>=0,'Проверь параметры зондов, флюидов и шаг.')
+ const n=Math.floor((s.end-s.start)/s.step+1e-9)+1
+ check(n>=2&&n<=200000,'Выбери шаг для 2–200 000 отсчётов.')
+ const props=b.map(l=>rock(l,s,m)),g=[]
+ b.forEach((l,i)=>{const r=props[i].rt;if(g.length&&Math.abs(g.at(-1).r-r)<=1e-12*r)g.at(-1).b=l.bottom;else g.push({a:l.top,b:l.bottom,r})})
+ let at=0,seed=s.seed>>>0
+ const rnd=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)+.5)/4294967296
+ const depth=Float64Array.from({length:n},(_,i)=>s.start+i*s.step)
+ const idx=depth.map(z=>{while(at+1<b.length&&z+1e-9>=b[at+1].top)at++;return at})
+ const out={depth,idx,props,ideal:{}}
+ for(let k of ['rt','phi','vcl','oil'])out[k]=idx.map(i=>props[i][k])
+ for(let [k,name] of curves){
+  const elec=['pz','gz_seq','gz_rev'].includes(k)
+  const a=out.ideal[k]=elec?depth.map(probe(g,k==='pz'?s.probe_length:s.gz_length,k)):idx.map(i=>props[i][k])
+  let sig=s[k+'_sigma'],noise=s[k+'_noise']
+  check(sig>=0&&noise>=0,'Шум и сглаживание должны быть неотрицательными.')
+  const v=out[k]=smooth(a,sig/s.step)
+  for(let j=0;j<n;j++){
+   if(noise)v[j]+=noise*Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())
+   check(Number.isFinite(v[j])&&(!elec||v[j]>0),name+' вне диапазона. Проверь параметры и уменьши шум.')
+  }
+ }
+ return out
+}
+const host=document.getElementById('openHole'),root=host.attachShadow({mode:'open'})
+root.append(document.getElementById('ohTemplate').content.cloneNode(true))
+const el=id=>root.getElementById(id),on=(id,fn)=>el(id).onclick=fn
+const fmt=x=>String(+x.toFixed(4)),clone=x=>JSON.parse(JSON.stringify(x))
+let model=clone(base),res,selected=1,view,hover,undo=[],shown=new Set(curves.map(c=>c[0]))
+function change(fn,reset=false){
+ let prev=clone(model),old=selected
+ try{
+  fn()
+  const next=simulate(model)
+  undo.push([prev,old]);if(undo.length>25)undo.shift()
+  res=next;el('msg').textContent=''
+  if(reset||model.settings.start!==prev.settings.start||model.settings.end!==prev.settings.end)view=null
+ }catch(err){model=prev;selected=old;el('msg').textContent=err.message}
+ render()
+}
+function input(k,title,v,scope='layer'){
+ return '<label>'+title+'<input type="number" step="any" data-scope="'+scope+'" data-key="'+k+'" value="'+v+'"></label>'
+}
+function render(){
+ const {layers:b,settings:s,minerals:m}=model,l=b[selected],p=res.props[selected]
+ el('beds').innerHTML=b.map((v,i)=>'<button class="'+(i===selected?'sel':'')+'" data-index="'+i+'"><i style="background:'+lith[v.lithology].color+'"></i><span>'+v.lithology+'</span><small>'+fmt(v.top)+'–'+fmt(v.bottom)+'</small></button>').join('')
+ el('editor').innerHTML='<label class="both">Пласт '+(selected+1)+' · литология<select data-key="lithology">'+Object.keys(lith).map(t=>'<option '+(l.lithology===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
+ [['top','Кровля, м'],['bottom','Подошва, м'],['porosity','Кп, %'],['permeability','Кпр, мД'],['clay','Кгл, %'],['oil','Кн, %'],['rw','ρв, Ом·м']].map(([k,t])=>input(k,t,l[k])).join('')+
+ '<label>УЭС пласта<select data-key="mode"><option value="archie">Арчи</option><option value="manual" '+(l.mode==='manual'?'selected':'')+'>Вручную</option></select></label>'+(l.mode==='manual'?input('resistivity','ρп, Ом·м',l.resistivity):'')
+ el('props').textContent='h = '+fmt(l.bottom-l.top)+' м · ρп = '+fmt(p.rt)+' Ом·м · Кв = '+fmt(100-l.oil)+'%'
+ el('undo').disabled=!undo.length;el('remove').disabled=b.length===1
+ const opened=Array.from(el('settings').querySelectorAll('details'),e=>e.open)
+ const flag=(k,t)=>'<label><input type="checkbox" data-scope="s" data-key="'+k+'" '+(s[k]?'checked':'')+'> '+t+'</label>'
+ el('settings').innerHTML=Object.entries(groups).map(([title,items],i)=>'<details><summary>'+title+'</summary>'+(i===0?flag('auto_interval','Весь разрез'):i===1?flag('sp_correction','Поправка ПС за глинистость'):'')+'<div class="inputs">'+items.filter(([k])=>!s.auto_interval||!['start','end'].includes(k)).map(([k,t])=>input(k,t,s[k],'s')).join('')+'</div></details>').join('')+
+ '<details><summary>Минералы</summary>'+Object.keys(base.minerals).map(name=>'<details><summary>'+name+'</summary><div class="inputs">'+cols.map(([k,t])=>input(k,t,m[name][k],name)).join('')+'</div></details>').join('')+'</details>'+
+ '<details><summary>Сглаживание и шум</summary><div class="processing"><b>Кривая</b><b>σ, м</b><b>Шум σ</b>'+curves.map(([k,t])=>'<span>'+t+'</span>'+['_sigma','_noise'].map(a=>input(k+a,'',s[k+a],'s')).join('')).join('')+'</div><div class="inputs">'+input('seed','Зерно шума',s.seed,'s')+'</div></details>'
+ el('settings').querySelectorAll('details').forEach((e,i)=>e.open=!!opened[i])
+ el('badges').innerHTML=curves.map(([k,t,u,m,c])=>'<label style="color:'+c+'"><input data-curve="'+k+'" type="checkbox" '+(shown.has(k)?'checked':'')+'>'+t+'</label>').join('')
+ draw()
+}
+root.addEventListener('change',e=>{
+ const t=e.target,k=t.dataset.key,g=t.dataset.scope
+ if(t.dataset.curve){if(t.checked)shown.add(t.dataset.curve);else if(shown.size>1)shown.delete(t.dataset.curve);else t.checked=true;draw();return}
+ if(!k)return
+ change(()=>{
+  const b=model.layers,l=b[selected]
+  if(k==='lithology'){l.lithology=t.value;Object.assign(l,lith[t.value].template);return}
+  if(k==='mode'){l.mode=t.value;return}
+  const value=t.type==='checkbox'?t.checked:t.valueAsNumber
+  check(typeof value==='boolean'||Number.isFinite(value),'Введи число.')
+  if(g==='s')model.settings[k]=value
+  else if(g==='layer'){
+   l[k]=value
+   if(k==='top'&&selected)b[selected-1].bottom=value
+   if(k==='bottom'&&b[selected+1])b[selected+1].top=value
+  }else model.minerals[g][k]=value
+ })
+})
+function select(i){selected=i;render();const b=el('beds'),item=b.children[i];b.scrollTop=item.offsetTop-b.offsetTop-b.clientHeight/2}
+el('beds').onclick=e=>{let b=e.target.closest('button');if(b)select(+b.dataset.index)}
+on('undo',()=>{[model,selected]=undo.pop();res=simulate(model);view=null;el('msg').textContent='';render()})
+on('water',()=>change(()=>model.layers.forEach(l=>l.rw=model.layers[selected].rw)))
+on('split',()=>change(()=>{let b=model.layers,l=b[selected],mid=(l.top+l.bottom)/2;b.splice(selected+1,0,{...l,top:mid});l.bottom=mid;selected++}))
+on('add',()=>change(()=>{const b=model.layers,top=b.at(-1).bottom;selected=b.length;b.push({...base.layers[1],top,bottom:top+5})},true))
+on('remove',()=>change(()=>{const b=model.layers,[l]=b.splice(selected,1);if(b[selected])b[selected].top=l.top;else b[--selected].bottom=l.bottom}))
+on('restore',()=>change(()=>{model=clone(base);selected=1},true))
+on('random',()=>change(()=>{
+ const {start:a,end:b}=model.settings,r=Math.random,pick=x=>x[Math.floor(r()*x.length)],rw=+(0.04+r()*.26).toFixed(3)
+ check(b-a>=1.5,'Для случайного разреза нужно от 1,5 м.')
+ let n=3+2*Math.floor(r()*Math.min(5,Math.floor((2*(b-a)-1)/2)))
+ let w=Array.from({length:n},()=>.1+r()+r()),sum=w.reduce((a,b)=>a+b),z=a
+ model.layers=w.map((v,i)=>{
+  const top=z;z=i===n-1?b:+(z+.5+v/sum*(b-a-.5*n)).toFixed(4)
+  const name=pick(i%2?['Песчаник','Алевролит','Песчаник','Известняк','Доломит']:['Глина','Глина','Глина','Ангидрит'])
+  const l={...lith[name].template,lithology:name,rw,top,bottom:z,oil:i%2&&r()>.5?Math.round(30+r()*55):0}
+  l.porosity=+(l.porosity*(.6+r()*.8)).toFixed(1)
+  if(i%2){l.clay=Math.min(60,Math.round(2*l.clay*r()));l.permeability=+(l.permeability*Math.exp(4*r()-2)).toFixed(3)}
+  else l.resistivity=+(l.resistivity*(.5+r()*1.5)).toFixed(2)
+  return l
+ });selected=1
+},true))
+function download(name,content){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+on('save',()=>download('SynthApp.json',JSON.stringify(model,null,2)))
+on('upload',()=>el('file').click())
+el('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value=''
+ try{
+  const raw=JSON.parse(await file.text())
+  change(()=>{
+   check(Array.isArray(raw.layers)&&raw.layers.length,'В файле нет разреза SynthApp.')
+   const subset=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,b?.[k]??a[k]]))
+   model={version:10,layers:raw.layers.map(l=>subset(base.layers[1],l)),settings:subset(base.settings,raw.settings),minerals:Object.fromEntries(Object.entries(base.minerals).map(([k,v])=>[k,subset(v,raw.minerals?.[k])]))}
+   selected=0
+  },true)
+ }catch{el('msg').textContent='Не удалось прочесть JSON.'}
+}
+function las(){
+ let s=model.settings,d=res.depth,units=['API','MV','OHMM','OHMM','OHMM','G/C3','PU','US/M']
+ const columns=[['depth','DEPT','M'],...curves.map(([k,t,u,m],i)=>[k,m,units[i]]),['rt','RT_MODEL','OHMM'],['phi','PHI_MODEL','PCT'],['vcl','VCL_MODEL','PCT'],['oil','KN_MODEL','PCT']]
+ let lines=['~Version Information',' VERS. 2.0 : LAS version',' WRAP. NO : One line per depth','~Well Information',' STRT.M '+d[0]+' : Start',' STOP.M '+d.at(-1)+' : Stop',' STEP.M '+s.step+' : Step',' NULL. -999.25 : Null',' WELL. SYNTHETIC_EDUCATIONAL : Name','~Curve Information',...columns.map(([k,m,u])=>' '+m+'.'+u+' : '+m),'~Parameter Information',' KSP.MV 70 : SP factor',' RMF.OHMM '+s.rmf+' : Filtrate',' BS.MM '+s.diameter+' : Diameter',' AM.M '+s.probe_length+' : PZ',' GZL.M '+s.gz_length+' : GZ',...['a','m','n'].map(k=>' ARCH'+k.toUpperCase()+'. '+s[k]+' : Archie'),'~ASCII']
+ for(let i=0;i<d.length;i++)lines.push(columns.map(([k])=>res[k][i].toFixed(8)).join(' '))
+ return lines.join('\r\n')+'\r\n'
+}
+on('las',()=>download('SynthApp.las',las()))
+
+const canvas=el('plot'),ctx=canvas.getContext('2d')
+let geom,drag
+const pretty=x=>Number(x.toPrecision(4)).toString()
+function draw(){
+ const width=canvas.clientWidth,height=canvas.clientHeight
+ if(!width||!height||!res)return
+ const dpr=window.devicePixelRatio||1
+ canvas.width=width*dpr;canvas.height=height*dpr;ctx.scale(dpr,dpr)
+ const d=res.depth,top=58,h=height-top-10,cols=curves.filter(c=>shown.has(c[0]))
+ if(!view)view=[d[0],d.at(-1)]
+ const [lo,hi]=view,step=model.settings.step,first=clamp(Math.floor((lo-d[0])/step),0,d.length-1),last=Math.min(d.length-1,Math.ceil((hi-d[0])/step))
+ const y=z=>top+(z-lo)*h/(hi-lo),left=169,w=(width-left)/cols.length
+ geom={width,height,lo,hi,top,h,left}
+ const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ const label=(str,x,y,c='#234559',bold=false,max=110)=>{ctx.font=(bold?'600 12px':'11px')+' system-ui';ctx.textAlign='center';ctx.fillStyle=c;ctx.fillText(str,x,y,max)}
+ box(0,0,width,height,'#fff');box(0,0,width,top,'#f2f7f8')
+ label('MD, м',30,32);label('Литология',113,32,'#193448',true)
+ const tick=10**Math.floor(Math.log10((hi-lo)/9)),gap=[1,2,5,10].map(v=>v*tick).find(v=>v>=(hi-lo)/12)||tick*10
+ for(let j=0;j<30;j++){
+  let z=(Math.ceil(lo/gap)+j)*gap;if(z>hi)break
+  box(60,y(z),width-60,1,'#d7e4e8');label(fmt(z),30,y(z)+4,'#436070',false,57)
+ }
+ model.layers.forEach((l,i)=>{
+  const a=Math.max(top,y(l.top)),b=Math.min(top+h,y(l.bottom))
+  if(b<=a)return
+  box(60,a,left-60,b-a,lith[l.lithology].color)
+  if(i===selected){box(left,a,width-left,b-a,'#0d958615');box(60,a,4,b-a,'#087e75')}
+  box(60,a,width-60,1,'#92a5af88')
+  if(b-a>14)label(l.lithology,114,(a+b)/2+4,'#143044',true,99)
+ })
+ cols.forEach(([k,title,unit,m,color],i)=>{
+  const x=left+i*w,log=['pz','gz_seq','gz_rev'].includes(k),arr=el('ideal').checked?res.ideal[k]:res[k]
+  let a=Infinity,b=-Infinity
+  for(let v of arr){a=Math.min(a,v);b=Math.max(b,v)}
+  if(log){for(let v of res.rt){a=Math.min(a,v);b=Math.max(b,v)}a=Math.floor(Math.log10(a));b=Math.ceil(Math.log10(b))}
+  if(a===b){const margin=log?1:Math.max(.1,Math.abs(a)*.1);a-=margin;b+=margin}
+  if(!log){let pad=(b-a)*.06;a-=pad;b+=pad}
+  const X=v=>x+6+(w-12)*((log?Math.log10(v):v)-a)/(b-a)
+  box(x,0,1,height,'#bfced4')
+  for(let j=1;j<=3;j++)box(x+6+(w-12)*j/4,top,1,h,'#dde6eb88')
+  label(title,x+w/2,16,color,true,w-4);label(unit+(log?' · log':''),x+w/2,32,color)
+  for(let [j,v] of [a,b].entries())label(pretty(log?10**v:v),x+w*(.24+.52*j),49,'#455f71',false,w*.46)
+  function stroke(values,c,dashed){
+   ctx.strokeStyle=c;ctx.lineWidth=dashed?1.2:1.65;ctx.setLineDash(dashed?[4,3]:[]);ctx.beginPath()
+   for(let j=first;j<=last;j++)ctx.lineTo(X(values[j]),y(d[j]))
+   ctx.stroke()
+  }
+  ctx.save();ctx.beginPath();ctx.rect(x,top,w,h);ctx.clip()
+  if(log)stroke(res.rt,'#637887',true)
+  stroke(arr,color,false);ctx.restore()
+ })
+ el('info').textContent=fmt(lo)+'–'+fmt(hi)+' м · шаг '+step+' м · '+d.length+' отсчётов'
+ el('hair').hidden=true;el('read').textContent='Наведи курсор на планшет для просмотра значений.'
+}
+function setView(a,span){
+ const d=res.depth
+ span=clamp(span,Math.min(d.at(-1)-d[0],model.settings.step*5),d.at(-1)-d[0])
+ a=clamp(a,d[0],d.at(-1)-span)
+ view=[a,a+span];draw()
+}
+function zoom(f,r=.5){const span=view[1]-view[0];setView(view[0]+r*span*(1-f),span*f)}
+on('in',()=>zoom(.65));on('out',()=>zoom(1.5));on('full',()=>{view=null;draw()})
+on('panel',()=>{el('grid').classList.toggle('wide');draw()})
+el('ideal').onchange=draw
+const frac=e=>clamp((e.clientY-canvas.getBoundingClientRect().top-geom.top)/geom.h)
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.18:1/1.18,frac(e))},{passive:false})
+canvas.onpointerdown=e=>{
+ if(!geom||e.button>1)return
+ const z=view[0]+frac(e)*(view[1]-view[0])
+ if(e.offsetY<geom.top)return
+ if(e.offsetX>=60&&e.offsetX<geom.left){select(res.idx[Math.round((z-res.depth[0])/model.settings.step)]);return}
+ drag={y:e.clientY,start:view[0],span:view[1]-view[0]};canvas.setPointerCapture(e.pointerId)
+}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>drag=null
+canvas.onpointermove=e=>{
+ if(!geom)return
+ if(drag){setView(drag.start-(e.clientY-drag.y)*drag.span/geom.h,drag.span);return}
+ const z=view[0]+frac(e)*(view[1]-view[0]),i=clamp(Math.round((z-res.depth[0])/model.settings.step),0,res.depth.length-1)
+ el('hair').hidden=false;el('hair').style.top=(geom.top+frac(e)*geom.h)+'px'
+ el('read').textContent=fmt(res.depth[i])+' м · '+model.layers[res.idx[i]].lithology+' · УЭС '+pretty(res.rt[i])+' Ом·м · '+curves.filter(c=>shown.has(c[0])).map(([k,t,u])=>t+' '+pretty((el('ideal').checked?res.ideal:res)[k][i])+' '+u).join(' · ')
+}
+canvas.onpointerleave=()=>el('hair').hidden=true
+res=simulate(model);render()
+new ResizeObserver(draw).observe(canvas)
+return draw
+
+}
+function showPractice(n){
+ if(!$('openHole').hidden){
+  if(quiz!==n){mode(n);if(quiz!==n)return}
+  closeOpenHole();$('practice').hidden=false
+  document.querySelectorAll('nav button[data-mode]').forEach(b=>b.classList.toggle('on',Number(b.dataset.mode)===n))
+ }else mode(n)
+}
+function mode(n){
+if(quiz===2&&n===2)return
+if(quiz===2&&pen.history.length&&!pen.marked&&!confirm('Выйти из контрольной и сбросить рисунок?'))return
+dragPoint=null
+$('title').closest('main').classList.toggle('paper',n===2)
+if(n&&!quiz)saved={q,f,water,kind,path,leak,hole,hz,hq,hfluid,linkLayer,route,zcur,via,bubbles,tubing,shoe,boreID,speedMode,split}
+quiz=n;picking=false;document.querySelectorAll('nav button[data-mode]').forEach(b=>b.classList.toggle('on',Number(b.dataset.mode)===n))
+if(n===2){beginPaper();render()}
+else if(n)randomCase()
+else if(saved){({q,f,water,kind,path,leak,hole,hz,hq,hfluid,linkLayer,route,zcur,via,bubbles,tubing,shoe,boreID,speedMode,split}=saved);saved=null;shown=true;render()}
+else if(!q)resetWell();else render()
+}
+function randomCase(){task=1-task;load((k+1+Math.floor(Math.random()*(cases.length-1)))%cases.length)}
+const pairs=[null,null,null,[2,1],[1,2],[1,0],[0,1],[2,0],[0,2]]
+function linked(){return hole&&linkLayer>=0}
+function holeName(){return linked()?f[linkLayer]:hfluid}
+function routeText(){
+let layer='Пласт '+roman[linkLayer]+' ('+(2000+depths[linkLayer])+' м)',port='дефект '+fmt(2000+hz)+' м'
+return kind>0?layer+' → '+port+' → ствол':'Ствол → '+port+' → '+'пласт '+layer.slice(6)
+}
+function joint(){return kind>0&&via&&!!path&&!(linked()&&linkLayer===route[1])}
+function receiver(i){return joint()&&route[1]===i}
+function locked(i){if(splitOn())return (linked()&&i===linkLayer)||!!split.flows[i];return (linked()&&i===linkLayer)||(!receiver(i)&&!!pairs[path]?.includes(i))}
+function rates(){return q.map((v,i)=>locked(i)?0:v)}
+function combined(){let [d,r]=route;return 'Через '+roman[r]+' в ствол · '+roman[r]+' ('+q[r]+') + '+roman[d]+' ('+leak+') = '+(q[r]+leak)+' м³/сут'}
+function chooseRoute(i,n){
+if(i===2||route[1-i]===n)route.reverse();else route[i]=n
+path=pairs.findIndex(p=>p&&p[0]===route[0]&&p[1]===route[1]);render()
+}
+function depthInput(v){
+if(v===''||!Number.isFinite(+v))v=2000+hz
+hz=Math.round(Math.max(0,Math.min(160,+v-2000))*2)/2
+zcur=hz;hole=true;picking=false;render()
+}
+function events(){
+let a=rates().map((v,i)=>({v:v+(receiver(i)?leak:0)-(splitOn()&&i===split.from?branchTotal():0),d:depths[i],i,h:6}))
+if(hole)a.push({v:kind*hq,d:hz,i:3,h:.5})
+return a.sort((a,b)=>a.d-b.d)
+}
+function share(t,z){
+let top=Math.max(0,t.d-t.h),bottom=Math.min(160,t.d+t.h)
+return Math.min(1,Math.max(0,(bottom-z)/(bottom-top)))
+}
+function fluid(i){if(i===3&&linked())i=linkLayer;let name=i===3?hfluid:f[i];return name===1?[1,0]:name===2?[0,1]:name===3?[water[i]/100,0]:[0,0]}
+function calc(){
+const e=events(),sources=e.filter(t=>t.v),[donor,exit]=route
+function travel(T,start,z,Q,phase){
+let F=Q
+if((kind>0&&F>=100)||start===z)return T
+let L=Math.max(2,F*cap(...phase)/86400/20),grad=.03*Math.sign(z-start)
+return geo(z)-grad*L+(T-geo(start)+grad*L)*Math.exp(-Math.abs(z-start)/L)
+}
+function temp(i,rate){return geo(i===3?hz:depths[i])+effect(i,rate)}
+function channel(z){return travel(temp(donor,leak),depths[donor],z,leak,fluid(donor))}
+for(let t of sources){
+let i=t.i
+t.phase=fluid(i);t.inlet=temp(i,t.v)
+if(i===3&&linked()&&kind>0)t.inlet=travel(temp(linkLayer,hq),depths[linkLayer],hz,hq,t.phase)
+if(receiver(i)){
+let foreign=fluid(donor)
+t.phase=t.phase.map((v,k)=>(v*q[i]+foreign[k]*leak)/t.v)
+t.inlet=(q[i]*temp(i,q[i])+leak*channel(t.d))/t.v
+}
+}
+let A=Array.from({length:321},(_,j)=>{
+let z=j/2,Q=0,w=0,g=0
+for(let t of sources){let part=t.v*share(t,z);Q+=part;w+=part*t.phase[0];g+=part*t.phase[1]}
+if(kind>0&&Q>0){w/=Q;g/=Q}else{w=1;g=0}
+let rho=820+210*w-710*g
+return {z,Q,w,g,rho,W:100*w,logSigma:4*Math.pow(w,.65),T:geo(z)}
+})
+// Only injection uses the total well rate for the entire flowing column.
+const fastInjection=kind<0&&Math.abs(A[0].Q)>100
+const flowingBase=Math.min(160,Math.max(0,...sources.map(t=>t.d+t.h)))
+const injectionTemp=53
+// Uniform inflow over each perforation. Keep the inlet temperature fixed.
+let dir=kind>0?-1:1,active=kind>0?320:0,T=injectionTemp
+for(let j=active;j>=0&&j<=320;j+=dir){
+let a=A[j],b=A[j-dir],z=a.z
+if(kind<0){
+ const entry=sources.find(t=>t.i<3&&z>=t.d-t.h&&z<=t.d+t.h)
+ if(a.Q<0||entry||(b&&b.Q<0)){
+  if(!fastInjection&&b&&(!entry||z===entry.d-entry.h))T=travel(T,b.z,z,Math.abs(b.Q),[1,0])
+  a.T=T
+ }
+ continue
+}
+if(a.Q<=0)continue
+let prev=b?.Q||0
+if(prev>0&&a.Q-prev<1e-8)T=travel(T,b.z,z,prev,[b.w,b.g])
+let volume=prev
+for(let t of sources){
+let inc=t.v*(share(t,z)-share(t,z+.5))
+if(inc<=1e-10)continue
+T=(T*volume+t.inlet*inc)/(volume+inc);volume+=inc
+}
+a.T=T
+}
+let injectionT=A[Math.max(0,hz*2-1)].T
+function trace(from,to,rate,fn){
+if(from===to)return
+let lo=Math.min(from,to),hi=Math.max(from,to)
+for(let a of A){
+let z=a.z,edge=Math.max(0,Math.min(1,(z-lo+3)/3,(hi-z+3)/3))
+if(!edge)continue
+let weight=edge*Math.min(1,Math.sqrt(rate/100))/(1+Math.abs(a.Q)/25)
+if(a.Q&&Math.abs(z-to)<3&&kind>0)weight*=Math.abs(z-to)/3
+a.T+=weight*(fn(z)-a.T)
+}
+}
+// Only the interbed segment transports water between full-thickness zones.
+const channelEdges=new Map()
+if(kind<0){
+ const links=[]
+ function connect(source,target,rate,temp,point=false){
+  const sign=Math.sign(depths[target]-source)||1
+  const from=source+(point?0:6*sign),end=depths[target]-6*sign
+  channelEdges.set(target,end)
+  if(!point)channelEdges.set(depths.indexOf(source),from)
+  if(sign*(end-from)<0)return
+  links.push({from,end,rate,temp,sign,point})
+ }
+ if(path){
+  const d=depths[donor],sign=Math.sign(depths[exit]-d)
+  connect(d,exit,leak,geo(d)-sign*.45)
+ }
+ if(splitOn()){
+  const d=depths[split.from]
+  for(const {to,rate} of branches())connect(d,to,rate,A[2*(d-6)].T)
+ }
+ if(linked())connect(hz,linkLayer,hq,injectionT,true)
+ for(const a of A){
+  let weighted=0,total=0
+  for(const l of links){
+   if((a.z-l.from)*l.sign<0||(l.end-a.z)*l.sign<0)continue
+   const w=Math.sqrt(l.rate)/(1+Math.abs(a.Q)/25)
+   weighted+=w*travel(l.temp,l.from,a.z,l.rate,[1,0]);total+=w
+  }
+  if(total){
+   const fraction=a.Q?Math.min(1,total/10):1
+   a.T+=(weighted/total-a.T)*fraction
+  }
+ }
+}else{
+ if(path){
+  let from=depths[donor],to=depths[exit]
+  trace(from,to,leak,joint()?channel:z=>travel(geo(from)+(from>to ? .45 : -.45),from,z,leak,[1,0]))
+ }
+ if(linked())trace(depths[linkLayer],hz,hq,z=>travel(temp(linkLayer,hq),depths[linkLayer],z,hq,fluid(3)))
+}
+for(let t of sources){
+if(t.i===3)continue
+let top=2*(t.d-t.h),base=2*(t.d+t.h)
+let cuts=[top,base]
+if(hole&&hz*2>top&&hz*2<base)cuts.splice(1,0,hz*2)
+if(kind>0&&A[base].Q===0){
+for(let j=base;j>=cuts.at(-2);j--)A[j].T=t.inlet
+}
+for(let k=1;k<cuts.length;k++){
+let l=cuts[k-1],r=cuts[k]
+for(let j=l+1;j<r;j++)A[j].T=A[l].T+(A[r].T-A[l].T)*(j-l)/(r-l)
+}
+}
+if(kind>0){
+let anchor=null
+for(let j=active;j>=0&&j<=320;j+=dir){
+let a=A[j]
+let gasEntry=sources.some(t=>t.phase[1]>0&&Math.abs(a.z-t.d)<=t.h)
+if(Math.abs(a.Q)<100-1e-8||gasEntry)anchor=null
+else{if(anchor===null)anchor=a.T;a.T=anchor}
+}
+ }else{
+ // Apply the main-flow rule before enforcing isothermal beds.
+ if(fastInjection)for(const a of A)if(a.z<=flowingBase)a.T=injectionTemp
+ for(const [i,d] of depths.entries()){
+  const top=2*(d-6),base=2*(d+6)
+  const open=sources.some(t=>t.i===i)
+  const edge=channelEdges.get(i)
+  const index=open||fastInjection&&d-6<=flowingBase?top:edge!==undefined?edge*2:A[top].Q?top:2*d
+  const temp=A[index].T
+  // Retain the outer transitions above I and below III.
+  if(i===0||i===depths.length-1){
+   const sign=i===0?-1:1,boundary=i===0?top:base
+   const diff=temp-A[boundary].T
+   for(let n=1;n<12;n++){
+    const a=A[boundary+sign*n]
+    if(!fastInjection||a.z>flowingBase)a.T+=diff*(1-n/12)
+   }
+  }
+  for(let j=top;j<=base;j++)A[j].T=temp
+ }
+ // One normalized exponential per gap, anchored at both bed boundaries.
+ for(let i=0;i<depths.length-1;i++){
+  const left=2*(depths[i]+6),right=2*(depths[i+1]-6)
+  const cuts=[left,right]
+  if(hole&&2*hz>left&&2*hz<right)cuts.splice(1,0,2*hz)
+  for(let k=1;k<cuts.length;k++){
+   const lo=cuts[k-1],hi=cuts[k],mid=(lo+hi)/4
+   const upward=path&&depths[donor]>mid&&depths[exit]<mid||
+     splitOn()&&depths[split.from]>mid&&branches().some(b=>depths[b.to]<mid)||
+     linked()&&hz>mid&&depths[linkLayer]<mid
+   const start=upward?hi:lo,end=upward?lo:hi
+   const t0=A[start].T,change=A[end].T-t0
+   for(let j=lo+1;j<hi;j++){
+    const u=(j-start)/(end-start)
+    A[j].T=t0+change*Math.expm1(-2*u)/Math.expm1(-2)
+   }
+  }
+ }
+}
+for(const a of A)a.D=a.T-geo(a.z)
+// Overheat decreases linearly across each entry and recovers above its roof.
+let H=1,segment=null
+for(let j=320;j>=0;j--){
+let a=A[j],qAbs=Math.abs(a.Q)
+let group=sources.filter(t=>a.z>=t.d-t.h&&a.z<t.d+t.h).map(t=>t.i).join(',')
+if(group){
+if(!segment||segment.key!==group){
+let k=j
+while(k>0&&sources.filter(t=>A[k-1].z>=t.d-t.h&&A[k-1].z<t.d+t.h).map(t=>t.i).join(',')===group)k--
+let qEnd=Math.abs(A[k].Q),dq=Math.max(0,qEnd-Math.abs(A[j+1]?.Q||0))
+let target=1/(1+qEnd/230)
+let low=Math.max(.025,Math.min(H,target)*(.96-.53*dq/(dq+28)))
+segment={key:group,step:(H-low)/(j-k+1)}
+}
+H-=segment.step
+}else{
+segment=null
+let level=1/(1+qAbs/230)
+H=level+(H-level)*Math.exp(-.5/9)
+}
+a.H=H
+}
+// Local exchange, independent of through-flow in the bore.
+const exchange=rates().map(Math.abs),channels=[]
+for(const {to,rate} of branches()){
+ exchange[to]+=rate
+ channels.push([depths[split.from],depths[to],rate])
+}
+if(path){
+ exchange[donor]+=leak
+ exchange[exit]+=leak
+ channels.push([depths[donor],depths[exit],leak])
+}
+if(linked()){
+ exchange[linkLayer]+=hq
+ channels.push([depths[linkLayer],hz,hq])
+}
+// Repeatable depth samples keep the trace stable when controls change.
+function sample(n){
+ const t=Math.sin(n*12.9898+78.233)*43758.5453
+ return t-Math.floor(t)
+}
+// Smooth residual offset bridges the working intervals after shut-in.
+const worked=depths.filter((_,i)=>exchange[i]>0)
+const residual=worked.length>1 ? .28*Math.sqrt(Math.max(...exchange)/(Math.max(...exchange)+25)):0
+const strength=r=>Math.sqrt(r/(r+14))
+for(const a of A){
+ const z=a.z
+ const bell=(d,r)=>Math.abs(z-d)>=r?0:(1+Math.cos(Math.PI*(z-d)/r))/2
+ const gap=residual?residual*bell(Math.max(worked[0],Math.min(z,worked.at(-1))),14):0
+ const domes=exchange.reduce((v,r,i)=>v+3.6*r/(r+65)*bell(depths[i],14),0)
+ a.staticD=kind*(gap+domes)
+ a.staticT=geo(z)+a.staticD
+ const j=Math.round(2*z)
+ let behind=0,port=0
+ for(const [u,v,r] of channels){
+   if(z>=Math.min(u,v)&&z<=Math.max(u,v))behind+=r
+ }
+ for(const t of sources){
+   if(Math.abs(z-t.d)<=t.h)port+=Math.abs(t.v)
+ }
+ const background=strength(Math.abs(a.Q))*(4+10*sample(j+701))
+ const slow=sample(400+Math.floor(j/3))
+ const channelNoise=strength(behind)*(15+31*slow+9*sample(j+317))
+ const spike=sample(j+53)>.48?1:0
+ const fast=((j%2) !== Number(sample(j+910)<.15) ? .58 : .04)+.32*sample(j)+.09*spike
+ const burst=strength(port)*(12+90*fast)
+ a.noise=Math.min(100,Math.hypot(background,channelNoise,burst))
+}
+// Q is the signed balance across both conduits. The probe follows the tubing.
+const net=A[0].Q,baseArea=Math.PI*.13**2/4,tubeArea=Math.PI*(boreID/1000)**2/4
+const annArea=baseArea-Math.PI*((boreID+11)/1000)**2/4
+for(let j=0;j<A.length;j++){
+ const a=A[j],inside=tubing&&a.z<=shoe
+ a.inside=inside;a.main=inside?net:a.Q;a.ann=inside?a.Q-net:0
+ if(Math.abs(a.ann)<1e-8)a.ann=0
+ a.velocity=a.main/86400/(inside?tubeArea:baseArea)
+ a.av=a.ann/86400/annArea
+ if(inside&&net)a.H=1/(1+Math.abs(net)*baseArea/tubeArea/230)
+ a.bubbly=bubbles&&kind>0&&a.Q>0&&a.g>0&&a.g<=.2&&1-a.w-a.g>.5
+ a.hold=a.g
+ let pulse=0
+ if(a.bubbly){
+  const hit=sample(j+330)**4
+  a.hold=Math.min(.65,a.g*(.18+3.1*hit))
+  a.w*= (1-a.hold)/(1-a.g)
+  pulse=Math.sqrt(a.g/.2)*(hit-.2)
+  a.noise=Math.hypot(a.noise,16+82*Math.abs(pulse))
+  a.H=Math.max(0,Math.min(1,a.H-.32*pulse))
+ }
+ a.rho=820+210*a.w-710*a.hold
+ a.W=100*a.w;a.logSigma=4*Math.pow(a.w,.65)
+ a.noise=Math.min(100,a.noise)
+ a.spinner=(tubing&&speedMode?a.velocity:a.main)*(1+.65*pulse)
+ a.returnFlow=tubing&&speedMode?a.av:a.ann
+}
+let pressure=18
+A.forEach((a,j)=>{if(j)pressure+=.5*9.81e-6*(a.rho+A[j-1].rho)/2;a.P=pressure})
+return A}
+const sel=(arr,i,action)=>'<select onchange="'+action+'">'+arr.map((s,j)=>'<option '+(i===j?'selected':'')+' value="'+j+'">'+s+'</option>').join('')+'</select>',range=(v,action,min=-100,max=100)=>'<input type=range min="'+min+'" max="'+max+'" step="5" value="'+v+'" oninput="'+action+'">'
+let paths=['Только перфорация','','',...pairs.slice(3).map(([i,j])=>'За колонной '+roman[i]+' → '+roman[j])]
+function description(){return events().map(t=>(t.i===3?'Дефект':roman[t.i])+' · '+(2000+t.d)+' м — '+(t.v>0?'приток '+t.v+' ('+ ((receiver(t.i)?'совместный приток '+roman[route[1]]+' и '+roman[route[0]]:names[t.i===3?holeName():f[t.i]].toLowerCase()))+')':t.v<0?'приём '+(-t.v):'не работает по стволу')).join('<br>')+(joint()?'<br>'+combined()+'. Из '+roman[route[0]]+' поступает '+names[f[route[0]]].toLowerCase()+', из '+roman[route[1]]+' — '+names[f[route[1]]].toLowerCase():path>=3?'<br>'+paths[path]+', '+leak+' м³/сут':'')}
+function render(){
+if(splitOn()&&linked()&&linkLayer===split.from){setSplitSource((linkLayer+1)%3);return}
+if(quiz===2)return paperView()
+$('title').textContent=quiz?(task?'Определи работу пластов':'Построй кривые по условию'):'Конструктор скважины'
+$('actions').innerHTML=quiz?'<button onclick="randomCase()">Другой пример</button>':'<div class="switch"><button aria-pressed="'+(kind===1)+'" onclick="wellType(1)">Добывающая</button><button aria-pressed="'+(kind===-1)+'" onclick="wellType(-1)">Нагнетательная</button></div><button onclick="resetWell()">Сбросить</button>'
+$('controls').className=quiz?'':'builder'
+$('controls').innerHTML=quiz?'<div><h2>Задание '+(total+(shown?0:1))+'</h2><span class="badge">Верно '+score+' из '+total+'</span><p>'+(task?'Определи обмен со стволом. Для каждого интервала сравни Q выше и ниже.':'Нарисуй восемь дорожек на листе. Затем укажи направление потока на 2055 и 2100 м и выбери показание влагомера на 2055 м.')+'</p>'+(!task?'<div class="note">'+description()+'<br>Все расходы в м³/сут.</div>':'')+'</div><div>'+questions()+'<button class="primary wide" onclick="check()" id="check">Проверить</button><div id="feedback"></div></div>':
+builder()
+draw()}
+function meter(key,v,act,max=150){
+return '<div class="pair"><input aria-label="Расход, м³/сут" type="range" min="1" max="'+max+'" step="1" value="'+v+'" oninput="'+act+';$(&quot;num'+key+'&quot;).value=this.value;draw()"><input id="num'+key+'" aria-label="Расход, м³/сут" type="number" min="1" max="'+max+'" value="'+v+'" onchange="this.value=Math.max(1,Math.min('+max+',Math.round(+this.value)));'+act+';render()"></div>'
+}
+function holeControls(){
+let x='<label><b>'+(kind>0?'Откуда поступает флюид?':'Куда уходит вода?')+'</b>'+sel(['Без привязки к пласту',...roman.map((r,i)=>'Пласт '+r+' · '+(2000+depths[i])+' м')],linkLayer+1,'linkLayer=+this.value-1;render()').replace(/<option ([^>]*)value="([0-9]+)"/g,(all,attrs,v)=>splitOn()&&+v===split.from+1?all+' disabled':all)+'</label>'
+if(linked())x+='<small class="flow" id="linkedRoute"></small>'
+if(kind>0){
+if(linked()){
+x+='<label>Флюид пласта '+roman[linkLayer]+sel(names,f[linkLayer],'f[linkLayer]=+this.value;render()')+'</label>'
+if(f[linkLayer]===3)x+='<small id="w'+linkLayer+'"></small>'+range(water[linkLayer],'water[linkLayer]=+this.value;draw()',5,95)
+}else x+=sel(names.slice(0,3),hfluid,'hfluid=+this.value;render()')
+}
+return x+'<small>'+(linked()?'Расход по каналу и через дефект':kind>0?'Приток через дефект':'Утечка воды')+', м³/сут</small>'+meter('H',hq,'hq=+this.value')
+}
+function transferPanel(){
+if(!path)return '<small>Выбери источник и направление перетока.</small>'
+let [d,r]=route
+let html='<div class="route"><label>Из пласта'+sel(roman,d,'chooseRoute(0,+this.value)')+'</label><button title="Развернуть поток" onclick="chooseRoute(2)">⇄</button><label>В пласт'+sel(roman,r,'chooseRoute(1,+this.value)')+'</label></div>'
+if(kind>0)html+=sel(['Через перфорацию '+roman[r],'Без выхода в ствол'],via?0:1,'via=this.value==="0";render()'.replaceAll('"','&quot;'))
+if(kind>0&&via&&!joint())html+='<p class="flow">Пласт '+roman[r]+' связан с дефектом. Чтобы открыть его перфорацию, убери привязку дефекта или выбери другой пласт.</p>'
+if(joint()){
+html+='<small>'+roman[d]+' отдаёт за колонной. Через '+roman[r]+' в ствол поступает сумма двух притоков.</small>'
+if(!linked()||linkLayer!==d){
+html+='<label>Флюид пласта '+roman[d]+sel(names,f[d],'f['+d+']=+this.value;render()')+'</label>'
+if(f[d]===3)html+='<small id="w'+d+'"></small>'+range(water[d],'water['+d+']=+this.value;draw()',5,95)
+}
+}else html+='<small>Обе перфорации закрыты. Вода движется за колонной.</small>'
+return html+'<small>Расход за колонной, м³/сут</small>'+meter('C',leak,'leak=+this.value',120)
+}
+function builder(){
+let blocks=equipment()+'<div><h2>Пласты</h2><small>'+(kind>0?'Приток, м³/сут':'Приёмистость, м³/сут · закачка воды')+'</small></div>'
+if(kind<0)blocks+=injectionPanel()+'<h2 style="margin-top:16px">Приём через перфорацию</h2>'
+blocks+=rates().map((v,i)=>'<div class="layer"><div class="row"><label><input type="checkbox" '+(locked(i)?'disabled':v?'checked':'')+' onchange="q['+i+']=this.checked?kind*30:0;render()"><b>'+roman[i]+' · '+(2000+depths[i])+' м</b></label><small>'+(locked(i)?'Q перф. = 0':splitOn()&&i===split.from?'Свой приём':receiver(i)?'Свой приток':v?(kind>0?'Приток':'Приём'):'Отключён')+'</small></div>'+
+(locked(i)?'<small class="flow">'+(linked()&&linkLayer===i?'Связь с дефектом':splitOn()?'Принимает из '+roman[split.from]:route[0]===i?'Отдаёт':'Принимает')+' за колонной · перфорация закрыта</small>':v?((kind>0?sel(names,f[i],'f['+i+']=+this.value;render()'):'')+meter(i,Math.abs(v),'q['+i+']=kind*Number(this.value)')+(kind>0&&f[i]===3?'<small id="w'+i+'"></small>'+range(water[i],'water['+i+']=+this.value;draw()',5,95):'')):'')+'</div>').join('')
+blocks+='<div class="layer"><label><input type="checkbox" '+(hole?'checked':'')+' onchange="hole=this.checked;picking=false;render()"><b>Дефект колонны</b></label>'+
+(hole?'<div class="row"><label for="holeDepth">Глубина, м</label><input type="number" id="holeDepth" step="0.5" min="2000" max="2160" value="'+(2000+hz)+'" onchange="depthInput(this.value)"></div><input type="range" min="0" max="160" step=".5" value="'+hz+'" aria-label="Глубина дефекта" oninput="hz=+this.value;zcur=hz;$(&quot;holeDepth&quot;).value=2000+hz;draw()">':'')+
+'<button class="wide '+(picking?'onhole':'')+'" onclick="picking=!picking;render();if(picking)$(\'plot\').scrollIntoView({block:\'nearest\'})">'+(picking?'Отменить выбор':'Указать на диаграмме')+'</button>'+
+(hole?holeControls():'')+'</div>'
+if(kind>0)blocks+='<div class="layer"><label><input type="checkbox" '+(path?'checked':'')+' onchange="if(this.checked)chooseRoute(0,route[0]);else{path=0;render()}"><b>Переток между пластами</b></label>'+
+transferPanel()+'</div>'
+
+return blocks
+}
+const dirs=['Вверх','Вниз','Покоящийся флюид'],sign=v=>v>0?0:v<0?1:2
+function questions(){let a=task?['I · 2030 м','II · 2080 м','III · 2130 м','Вне перфорации']:['На 2055 м','На 2100 м','Вода на 2055 м'];return a.map((s,i)=>'<p>'+s+'</p>'+sel(['Выбери ответ',...(task?['Приток','Поглощение','Нет обмена']:i===2?['Менее 10%','10–90%','Более 90%']:dirs)],0,'').replace('<select','<select id="a'+i+'"')).join('')}
+function check(){let a=calc(),w=a[110].W,ans=task?[...events().filter(t=>t.i<3).map(t=>sign(t.v)),sign(hole?kind:0)]:[sign(a[110].Q),sign(a[200].Q),w<10?0:w>90?2:1],inputs=ans.map((_,i)=>$('a'+i));if(inputs.some(x=>!+x.value)){$('feedback').innerText='Выбери все ответы.';return}
+let n=0;inputs.forEach((x,i)=>{let ok=+x.value===ans[i]+1;n+=ok;x.disabled=true;x.style.background=ok?'#def6eb':'#ffe3d8';x.insertAdjacentHTML('afterend','<small>'+(ok?'✓ Верно':'Ответ — '+x.options[ans[i]+1].text)+'</small>')});total++;score+=n===ans.length?1:0;shown=true;$('check').disabled=true;$('feedback').innerHTML='<b>Верно '+n+' из '+ans.length+'</b><p>'+description()+'</p><button class="wide primary" onclick="randomCase()">Дальше →</button>';$('controls').querySelector('.badge').textContent='Верно '+score+' из '+total;draw()}
+let colors=['#e05a2c','#69798c','#087f76'],labels=['Рабочая термограмма','Геотерма','Долгая статика']
+$('legend').innerHTML='<b>Термометрия</b>'+labels.map((l,i)=>'<label style="color:'+colors[i]+'"><input type=checkbox checked style="accent-color:'+colors[i]+'" onchange="visible['+i+']=this.checked;draw()">'+l+'</label>').join('')
+let A,tracks
+const y=z=>78+z*2.95, line=(x,y,u,v,c='#d6e1e6',dash='')=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>',txt=(x,y,s,c='#405b6b',size=13,b=500)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="middle" font-weight="'+b+'">'+s+'</text>',rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+let pen, fields=[],dragPoint=null
+
+function beginPaper(){
+ pen={lines:{},history:[],focus:'T',marked:false}
+ dragPoint=null;shown=false;task=0
+}
+function nextPaper(){
+ if(pen.history.length&&!pen.marked&&!confirm('Начать другое задание? Текущий рисунок будет сброшен.'))return
+ beginPaper();load((k+1+Math.floor(Math.random()*(cases.length-1)))%cases.length)
+}
+function paperView(){
+ $('title').textContent='Контрольная · построение кривых'
+ $('actions').innerHTML='<button onclick="nextPaper()">Другое задание ↻</button>'
+ $('controls').className='paperpanel'
+ const extra=[splitOn()?splitSummary():'',linked()?routeText():'',tubing?'Башмак НКТ '+(2000+shoe)+' м, Ø '+boreID+' мм. Рисуй основной поток '+(speedMode?'в м/с':'в м³/сут')+'.':'',bubbles&&kind>0?'Барботаж включён.':'',...f.map((v,i)=>v===3&&kind>0?roman[i]+' · вода '+water[i]+'%':'')].filter(Boolean)
+ $('controls').innerHTML='<div><h2>'+(kind>0?'Добывающая':'Нагнетательная')+' скважина</h2><small>Расходы в м³/сут · глубины в метрах</small><div class="note">'+description()+(extra.length?'<br>'+extra.join('<br>'):'')+'</div></div><div id="marks"></div>'
+ $('toolsPaper').innerHTML='<div class="row"><b id="penName"></b><div class="row"><button id="undoPen" onclick="undoInk()">↶ Отменить</button><button id="erasePen" onclick="eraseInk()">Очистить кривую</button><button class="primary" id="gradePen" onclick="gradeInk()">Проверить</button></div></div><div id="penTip"></div>'
+ draw()
+}
+function prepareFields(lo,hi){
+ let list=tracks.filter(t=>t[0]!=='noise').map(t=>t.slice())
+ list[0][1]='Рабочая T'
+ list.splice(1,0,['staticT','Долгая статика','°C',lo,hi,160,'#087f76'])
+ if(kind<0)list.forEach((t,i)=>t[5]=[300,300,240,270][i])
+ let x=110
+ fields=list.map(([id,name,unit,min,max,width],i)=>{
+  if(id==='logSigma')name='Резистив.'
+  if(id==='H'&&kind>0)name='Термоанем.'
+  const left=x+11,w=width-22
+  const ref=A.map(a=>((id==='Q'?a.spinner:a[id])-min)/(max-min))
+  const field={id,name,unit,min,max,left,w,ref,x,width}
+  x+=width;pen.lines[id]??=[]
+  return field
+ })
+}
+function val(f,u){
+ const v=f.min+(f.max-f.min)*u
+ return f.id==='logSigma'?fmt(10**v):fmt(v)
+}
+function pointsAt(points,j){
+ let i=points.findIndex(p=>p.j>=j)
+ if(i<0)return null
+ let b=points[i]
+ if(b.j===j)return b.u
+ if(!i)return null
+ let a=points[i-1]
+ return a.u+(b.u-a.u)*(j-a.j)/(b.j-a.j)
+}
+function metrics(f){
+ const pts=pen.lines[f.id]
+ let sum=0,count=0,peak=-1,at=0
+ f.ref.forEach((v,j)=>{
+  let u=pointsAt(pts,j)
+  if(u===null)return
+  const d=Math.abs(u-v)
+  count++;sum+=d
+  if(d>peak){peak=d;at=j}
+ })
+ return {count,at,peak,mean:count?sum/count:null,loss:(sum+321-count)/321}
+}
+const pct=v=>Number((100*v).toFixed(1)).toString().replace('.',',')+'%'
+function paintPaper(){
+ const data=fields.map(metrics),done=data.filter(d=>d.count===321).length
+ const checked=pen.marked
+ const current=fields.find(f=>f.id===pen.focus)
+ $('penName').textContent=current.name+' · '+pen.lines[current.id].length+' точек'
+ $('balance').textContent=done+' из '+fields.length+' полностью'
+ $('undoPen').disabled=checked||!pen.history.length
+ $('erasePen').disabled=checked||!pen.lines[current.id].length
+ $('gradePen').textContent=checked?'Исправить рисунок':'Проверить'
+ $('gradePen').disabled=!data.some(d=>d.count>1)
+ $('penTip').innerHTML=checked?'<b style="color:#254fc4">━ Твоя линия</b> · <b style="color:#d74d22">┄ Эталон</b> · Наведи курсор на поле для сравнения на выбранной глубине.':'Ставь точки сверху вниз или снизу вверх. Перетаскивай их для правки. Правый клик удаляет точку. Пунктир на двух первых полях — геотерма.'
+ $('marks').innerHTML='<div class="layer"><h2>'+(checked?'Сходство · '+pct(1-data.reduce((s,d)=>s+d.loss,0)/fields.length):'Заполнение по глубине')+'</h2>'+fields.map((f,i)=>{
+  const d=data[i]
+  return '<button class="stat '+(pen.focus===f.id?'selected':'')+'" onclick="selectInk('+i+')"><span>'+f.name+'</span><b>'+(checked?(d.count?'Δ '+pct(d.mean):'—'):pct(d.count/321))+'</b>'+(checked?'<small>Заполнено '+pct(d.count/321)+(d.count?' · макс. '+pct(d.peak)+' на '+fmt(2000+d.at/2)+' м':'')+'</small>':'')+'</button>'
+ }).join('')+'<p><small>'+(checked?'Δ — среднее отклонение на заполненной части в долях ширины шкалы. Чем меньше, тем лучше. Для общего сходства каждая пропущенная глубина даёт 100% ошибки. Вес всех кривых одинаков.':'Проведи каждую кривую от 2000 до 2160 м. Пропущенные участки снижают общее сходство. Шумометрия исключена.')+'</small></p></div>'
+ let html=''
+ fields.forEach((f,i)=>{
+  const pts=pen.lines[f.id],xx=u=>f.left+f.w*u,yy=j=>y(j/2)
+  if(pen.focus===f.id)html+=rect(f.x,3,f.width,548,'#185bf009')
+  if(checked){
+   for(let j=0;j<=320;j+=2){
+    const u=pointsAt(pts,j)
+    if(u!==null)html+=line(xx(u),yy(j),xx(f.ref[j]),yy(j),'#e673384d')
+   }
+  }
+  const poly=(coords,color,dash='')=>'<polyline fill="none" stroke="'+color+'" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="'+dash+'" points="'+coords.join(' ')+'"/>'
+  if(pts.length)html+=poly(pts.map(p=>xx(p.u)+','+yy(p.j)),'#254fc4')
+  if(checked)html+=poly(f.ref.map((u,j)=>xx(u)+','+yy(j)),'#dc4b19','5 3')
+  else for(const p of pts)html+='<circle cx="'+xx(p.u)+'" cy="'+yy(p.j)+'" r="3.6" fill="white" stroke="#254fc4" stroke-width="1.8"/>'
+ })
+ $('ink').innerHTML=html
+}
+function selectInk(i){
+ pen.focus=fields[i].id
+ paintPaper()
+ const plot=$('plot'),f=fields[i]
+ if(plot.parentElement)plot.parentElement.scrollLeft=Math.max(0,(f.x+f.width/2)*plot.getBoundingClientRect().width/1220-plot.parentElement.clientWidth/2)
+}
+function rememberInk(f){
+ pen.history.push({id:f.id,pts:pen.lines[f.id].map(p=>({...p}))})
+ if(pen.history.length>300)pen.history.shift()
+}
+function undoInk(){
+ if(pen.marked||!pen.history.length)return
+ const step=pen.history.pop();pen.lines[step.id]=step.pts;pen.focus=step.id;paintPaper()
+}
+function eraseInk(){
+ if(pen.marked)return
+ rememberInk({id:pen.focus});pen.lines[pen.focus]=[];paintPaper()
+}
+function gradeInk(){
+ pen.marked=!pen.marked;dragPoint=null;paintPaper()
+ $('readout').textContent='Выбери глубину на диаграмме.'
+ $('cursor').innerHTML=''
+}
+function inkEvent(e,act){
+ const plot=$('plot'),r=plot.getBoundingClientRect()
+ const px=(e.clientX-r.left)*1220/r.width,py=(e.clientY-r.top)*560/r.height
+ const f=dragPoint?.f||fields.find(t=>px>=t.x&&px<t.x+t.width)
+ if(!f)return
+ if(!dragPoint&&(py<70||py>559)){
+  if(act==='add'){pen.focus=f.id;paintPaper()}
+  return
+ }
+ let j=Math.max(0,Math.min(320,Math.round((py-78)*2/2.95)))
+ if(j<=2)j=0
+ if(j>=318)j=320
+ let u=Math.max(0,Math.min(1,(px-f.left)/f.w))
+ if(Math.abs(u*4-Math.round(u*4))*f.w<7)u=Math.round(u*4)/4
+ const pts=pen.lines[f.id]
+ if(!pen.marked&&act!=='move'){
+  pen.focus=f.id
+  const near=pts.map(p=>({p,d:Math.hypot(f.left+p.u*f.w-px,y(p.j/2)-py)})).sort((a,b)=>a.d-b.d)[0]
+  const hit=near&&near.d<=(e.pointerType==='touch'?10:5)?near.p:null
+  if(act==='delete'){
+   if(hit){rememberInk(f);pts.splice(pts.indexOf(hit),1)}
+  }else{
+   rememberInk(f)
+   let p=hit||pts.find(a=>a.j===j)
+   if(!p){p={j,u};pts.push(p)}else if(!hit)p.u=u
+   pts.sort((a,b)=>a.j-b.j)
+   dragPoint={f,p,pointer:e.pointerId,x:px,y:py}
+   plot.setPointerCapture(e.pointerId)
+  }
+  paintPaper()
+ }else if(dragPoint&&e.pointerId===dragPoint.pointer&&Math.hypot(px-dragPoint.x,py-dragPoint.y)>1){
+  let p=dragPoint.p
+  p.u=u
+  if(!pts.some(other=>other!==p&&other.j===j))p.j=j
+  pts.sort((a,b)=>a.j-b.j)
+  paintPaper()
+ }
+ const mine=pointsAt(pts,j)
+ $('cursor').innerHTML=line(0,y(j/2),1220,y(j/2),'#234b60','4 4')
+ $('readout').textContent=fmt(2000+j/2)+' м · '+f.name+' · курсор '+val(f,u)+' '+f.unit+' · твоя линия '+(mine===null?'—':val(f,mine))+(pen.marked?' · эталон '+val(f,f.ref[j])+(mine===null?'':' · отклонение '+pct(Math.abs(mine-f.ref[j]))):'')
+}
+$('plot').onpointerdown=e=>{
+ if(quiz!==2||dragPoint||e.button!==0)return
+ inkEvent(e,'add')
+}
+$('plot').oncontextmenu=e=>{if(quiz===2){e.preventDefault();inkEvent(e,'delete')}}
+$('plot').onpointerup=$('plot').onpointercancel=$('plot').onlostpointercapture=e=>{
+ if(dragPoint?.pointer===e.pointerId)dragPoint=null
+}
+function draw(){
+const speed=tubing&&speedMode
+
+$('hint').textContent=kind>0?'Первый приток без потока снизу даёт постоянную T. Выше учитываются смешение и дросселирование. При местном расходе от 100 м³/сут линия T между притоками вертикальна. Дроссельный эффект нижнего пласта сохраняется.':'На шкале T все три пласта показаны вертикальными отрезками, в том числе при перетоках за колонной. Наклон возможен между пластами.'
+if(tubing)$('hint').textContent='Сплошная кривая показывает путь прибора. Пунктир — расчёт по затрубью. При движении вниз показания отрицательные.'
+else if(kind>0&&bubbles)$('hint').textContent='Сравни плотность, расходомер, термоанемометр и шум выше и ниже газового пласта. Сними флажок барботажа для сравнения при тех же дебитах.'
+if(linked()&&$('linkedRoute'))$('linkedRoute').textContent=routeText()
+$('place').innerHTML=picking?'Коснись диаграммы на глубине дефекта от 2000 до 2160 м.':quiz&&!shown?'':(hole?'<b>'+(linked()?routeText():'Дефект · '+fmt(2000+hz)+' м')+'</b> · '+(kind>0?'приток':'утечка')+' '+hq+' м³/сут':'')+(path?(hole?' &nbsp; | &nbsp; ':'')+(joint()?combined():paths[path]+' · '+leak+' м³/сут'):'')
+A=calc();let net=A[0].Q,hide=quiz&&!shown&&!task,blind=quiz&&!shown&&task
+if(splitOn()&&$('splitBalance'))$('splitBalance').innerHTML=splitSummary()
+if(kind<0&&Math.abs(net)>100)$('hint').textContent='Суммарный расход '+fmt(Math.abs(net))+' м³/сут превышает 100 м³/сут. В стволе T постоянна до нижней границы потока. Ниже — геотерма, если нет заколонного движения.'+(delta?' На шкале ΔT постоянная температура даёт наклон.':'')
+if($('shoeValue'))$('shoeValue').textContent=(2000+shoe)+' м'
+const bursting=A.some(a=>a.bubbly)
+if($('bubbleInfo'))$('bubbleInfo').textContent=bubbles?(bursting?'Есть участки с пузырьками. Сравни плотность, шум и расходомер.':'Нужен поток с долей нефти более 50% и газа от 0 до 20% (без нуля).'):'Включи для слабого притока газа в нефть.'
+$('flowInfo').innerHTML=(tubing?'<div class="note"><b>Башмак '+(2000+shoe)+' м</b> · <b style="color:#384fb2">━ НКТ и ствол ниже</b> · <b style="color:#bf521b">┄ Затрубье</b> · '+(speed?'При одинаковом Q скорость в НКТ в '+fmt((130/boreID)**2)+' раза выше, чем в колонне.':'Показан объёмный расход с учётом сечения.')+'<br>У башмака '+(kind>0?'из нижней части ствола ':'в нижнюю часть ствола ')+fmt(Math.abs(A[2*shoe].Q))+' м³/сут, '+(kind>0?'из затрубья ':'в затрубье ')+fmt(Math.abs(A[2*shoe].ann))+' м³/сут. Итого в НКТ '+fmt(Math.abs(net))+' м³/сут.</div>':'')+(bursting?'<div class="note"><b>Барботаж</b> · Пузырьки дают провалы плотности и колебания показаний приборов. Сравни их со средним расходом Q под графиком.</div>':'')
+rates().forEach((v,i)=>{if($('v'+i))$('v'+i).innerText=signed(v);if($('w'+i))$('w'+i).innerText='Вода '+water[i]+'%'});if($('lq'))$('lq').innerText='Расход по пути '+leak+' м³/сут'
+$('balance').textContent=net?(net>0?'Добыча ':'Закачка ')+Math.abs(net)+' м³/сут':'Устье закрыто'
+const peak=Math.max(...A.map(a=>Math.max(Math.abs(a.spinner),Math.abs(a.returnFlow))))
+const step=speed?(peak < .2 ? .02 : .1):20
+let lim=+(Math.max(1,Math.ceil(peak/step))*step).toFixed(3),lo=Math.floor(Math.min(59,...A.map(a=>visible[0]?a.T:geo(a.z)),...A.map(a=>visible[2]?a.staticT:geo(a.z)))),hi=Math.ceil(Math.max(66,...A.map(a=>visible[0]?a.T:geo(a.z)),...A.map(a=>visible[2]?a.staticT:geo(a.z))))
+if(quiz===2){lo=Math.floor(Math.min(59,...A.map(a=>Math.min(a.T,a.staticT))));hi=Math.ceil(Math.max(66,...A.map(a=>Math.max(a.T,a.staticT))))}
+else if(delta){hi=Math.max(.5,Math.ceil(2*Math.max(visible[2]?3.6:0,...A.map(a=>visible[0]?Math.abs(a.D):0)))/2);lo=-hi}
+tracks=[['T',delta?'Отклонение ΔT':'Термометрия','°C',lo,hi,202,colors[0]],['W','Влагомер','% воды',0,100,113,'#1777c7'],['logSigma','Резистив.','мСм/м · log',0,4,117,'#9053ad'],['rho','Плотномер','кг/м³',0,1100,123,'#008775'],['P','Барометрия','МПа',18,19.7,125,'#aa6915'],['H','Термоанем.','перегрев · отн.',0,1,121,'#c04470'],['Q','Расходомер',speed?'скорость · м/с':'м³/сут',-lim,lim,148,'#384fb2'],['noise','Шумометрия','усл. ед.',0,100,160,'#2653b5']]
+if(kind<0)tracks=tracks.filter(t=>['T','H','Q'].includes(t[0])).map((t,i)=>{t[5]=[450,310,350][i];if(i===1)t[1]='Термоанемометр';return t})
+if(quiz===2){
+ prepareFields(lo,hi)
+ tracks=fields.map(f=>[f.id,f.name,f.unit,f.min,f.max,f.width,'#193448'])
+}
+let s=rect(0,0,1220,560,'#fff')+txt(54,23,'Глубина')+txt(54,42,'м')
+for(let z=0;z<=160;z+=5){s+=line(58,y(z),1219,y(z),z%20?'#ebf0f3':'#c7d6de');if(!(z%10))s+=txt(29,y(z)+4,z+2000)}
+s+=rect(72,78,17,472,'#e2ebef')+line(72,78,72,550,'#6e8997')+line(89,78,89,550,'#6e8997')
+depths.forEach((d,i)=>{s+=rect(59,y(d-6),1160,35.4,'#dbeeea88')+rect(59,y(d-6),42,35.4,'#c8e5e0')+txt(80,y(d)+5,roman[i],'#146e66',15,700)})
+if(!blind&&quiz!==2){for(let d of [12,55,94,117,148]){let a=A[2*d];if(!a.inside&&a.Q&&(!hole||Math.abs(hz-d)>5))s+=txt(80,y(d)+6,a.Q>0?'↑':'↓','#135577',20,700)}
+if(hole)s+=line(63,y(hz),1220,y(hz),'#d25231','3 4')+txt(66,y(hz)+5,kind>0?'→●':'←●','#c14829',15,700)
+if(linked()){
+let a=y(kind>0?depths[linkLayer]:hz),b=y(kind>0?hz:depths[linkLayer]),mid=(a+b)/2
+s+=line(90,a,95,a,'#be3920')+line(95,a,95,b,'#be3920')+line(95,b,90,b,'#be3920')+line(72,y(hz),95,y(hz),'#be3920','2 2')
+if(Math.abs(a-b)>9)s+='<path d="M91 '+(mid-4*Math.sign(b-a))+' L95 '+(mid+4*Math.sign(b-a))+' L99 '+(mid-4*Math.sign(b-a))+'" fill="#be3920"/>'
+}
+if(splitOn())branches().forEach(({to,rate},i)=>{
+ const sign=Math.sign(to-split.from),fromY=y(depths[split.from]+sign*6),toY=y(depths[to]-sign*6),x=96+10*i,col=i?'#8545ab':'#bb501a'
+ s+=line(x,y(depths[split.from]-6),x,y(depths[split.from]+6),col)+line(x,y(depths[to]-6),x,y(depths[to]+6),col)+line(89,fromY,x,fromY,col)+line(x,fromY,x,toY,col,'4 2')+line(x,toY,89,toY,col)+txt(x,toY+(fromY>toY?16:-5),fromY>toY?'↑':'↓',col,16,700)
+})
+if(pairs[path]){let [from,to]=pairs[path].map(i=>depths[i]);if(kind<0){const dir=Math.sign(to-from);from+=6*dir;to-=6*dir}if(joint())s+=txt(91,y(to)+5,'←','#ae450e',16,700)
+s+=line(101,y(from),101,y(to),'#d95d26','4 2')+txt(101,y(to)+(from>to?15:-4),from>to?'↑':'↓','#d95d26',20,700)}}
+if(tubing){
+ const foot=y(shoe)
+ s+=rect(73,78,12,foot-78,'#dce5ff')+line(73,78,73,foot,'#384fb2')+line(85,78,85,foot,'#384fb2')
+ if(quiz!==2)for(let d=5;d<shoe;d+=10){
+  const a=A[2*d]
+  if(a.main)s+=txt(79,y(d)+4,a.main>0?'↑':'↓','#384fb2',15,700)
+  if(a.ann)s+=txt(66,y(d)+4,a.ann>0?'↑':'↓','#bb4c14',15,700)
+ }
+ s+=line(58,foot,106,foot,'#5968ba','5 4')+rect(59,foot-6,30,12,'#384fb2')+txt(74,foot+4,'НКТ','#fff',10,700)
+}
+let x=110
+for(let [key,name,unit,min,max,width,c] of tracks){
+let xx=v=>x+11+(width-22)*(v-min)/(max-min)
+s+=line(x,5,x,550)+txt(x+width/2,22,name,key==='T'?'#193448':c,14,700)+txt(x+width/2,41,unit,'#627b8b',12)
+for(let j=0;j<=4;j++){let v=min+(max-min)*j/4,u=xx(v);s+=line(u,78,u,550,key==='Q'&&j===2?'#8297aa':'#e1e9ed',j===2?'4 3':'2 4');if(j%2===0)s+=txt(u,66,key==='logSigma'?fmt(10**v):fmt(v),'#587080',11)}
+function curve(arr,fn,color,dash=''){return '<polyline fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="'+dash+'" points="'+arr.map(a=>xx(fn(a)).toFixed(2)+','+y(a.z)).join(' ')+'"/>'}
+if(quiz===2&&(key==='T'||key==='staticT'))s+=curve(A,a=>geo(a.z),'#8495a5','5 4').replace('stroke-width="2.6"','stroke-width="1.5"')
+if(!hide){if(key==='T'){
+if(visible[0]&&visible[1]){
+let points=A.map(a=>xx(delta?a.D:a.T)+','+y(a.z)).concat(A.slice().reverse().map(a=>xx(delta?0:geo(a.z))+','+y(a.z)))
+s+='<polygon fill="'+colors[0]+'" opacity=".11" points="'+points.join(' ')+'"/>'
+}
+if(visible[2])s+=curve(A,a=>delta?a.staticD:a.staticT,colors[2])
+if(visible[1])s+=curve(A,a=>delta?0:geo(a.z),colors[1],'6 4');if(visible[0])s+=curve(A,a=>delta?a.D:a.T,c)}else if(key==='noise'){
+s+=curve(A,a=>a.noise,c).replace('stroke-width="2.6"','stroke-width="1.15"')
+}else if(key==='Q'){
+ if(tubing&&A.some(a=>a.ann)){
+ const section=A.filter(a=>a.inside)
+ const first=section.findIndex(a=>a.ann)
+ s+=curve(section.slice(Math.max(0,first-1)),a=>a.returnFlow,'#bf521b','5 2')
+}
+ s+=curve(A,a=>a.spinner,c)
+}else s+=curve(A,a=>a[key],c)}
+x+=width}
+if(quiz===2){
+ $('plot').innerHTML=s+'<g id="ink"></g><g id="cursor"></g>'
+ $('readout').textContent='Ставь точки в полях диаграммы. Прокрутка по горизонтали — под полями.'
+ $('compare').innerHTML='';$('detail').innerHTML='';$('flowInfo').innerHTML=''
+ paintPaper();return
+}
+$('plot').innerHTML=s+'<g id="cursor"></g>'
+$('detail').innerHTML=quiz&&!shown?'<div class="note">'+(hide?'Кривые откроются после проверки. В неподвижных интервалах принята вода.':'Зелёные полосы — перфорация ±6 м от центра. Сравни ступени расхода и изменения состава.')+'</div>':explain(net)
+read()}
+function read(){let a=A[zcur*2];let offset=v=>signed(v-geo(a.z))+' °C'
+$('compare').innerHTML=quiz&&!shown?'':'<b>ΔT на '+(zcur+2000)+' м</b> · рабочая '+offset(a.T)+' · долгая статика '+offset(a.staticT)
+$('cursor').innerHTML=line(0,y(zcur),1220,y(zcur),'#234b60','5 3');$('readout').innerHTML='<b>'+(2000+zcur)+' м</b> '+(quiz&&!shown&&!task?'': ' · T '+fmt(a.T)+' °C · Долгая статика '+fmt(a.staticT)+' °C · Геотерма '+fmt(geo(zcur))+' °C'+(kind<0?'':' · Вода '+fmt(a.W)+'% · σ '+fmt(10**a.logSigma)+' мСм/м · ρ '+fmt(a.rho)+' кг/м³ · P '+fmt(a.P)+' МПа')+' · ТА '+fmt(a.H)+' · <b>Q нетто '+signed(a.Q)+' м³/сут</b>'+(kind<0?'':' · Шум '+fmt(a.noise)+' усл. ед.')+(a.bubbly?'<br>Газовые пузырьки · локальная доля газа '+fmt(a.hold*100)+'%':'')+(tubing?'<br><b>'+(a.inside?'НКТ':'Ствол')+'</b> '+signed(a.main)+' м³/сут · '+a.velocity.toFixed(3).replace('.',',')+' м/с'+(a.inside?' · <b>Затрубье</b> '+signed(a.ann)+' м³/сут · '+a.av.toFixed(3).replace('.',',')+' м/с':''):'')+((a.bubbly||tubing)?' · Прибор '+fmt(a.spinner)+(tubing&&speedMode?' м/с':' м³/сут'):''))}
+function hoverDepth(e){
+let r=$('plot').getBoundingClientRect(),p=(e.clientY-r.top)*560/r.height
+if(p<73||p>555)return false
+zcur=Math.min(160,Math.max(0,Math.round((p-78)*2/2.95)/2))
+read();return true
+}
+$('plot').onpointermove=e=>quiz===2?inkEvent(e,'move'):hoverDepth(e)
+$('plot').onclick=e=>{if(quiz===2)return;if(hoverDepth(e)&&picking&&!quiz)depthInput(2000+zcur)}
+function explain(net){
+let list=events(),overlap=hole&&list.some(t=>t.i!==3&&t.v&&Math.abs(t.d-hz)<6.5)
+let rows=list.reverse().map(t=>{
+let top=Math.max(0,t.d-t.h),bottom=Math.min(160,t.d+t.h)
+let u=A[top*2].Q,v=A[bottom*2].Q
+let shared=overlap&&(t.i===3||Math.abs(t.d-hz)<6.5)
+return '<b>'+(t.i===3?'Дефект':roman[t.i])+'</b> · '+fmt(2000+t.d)+' м &nbsp; '+(shared?'вклад ':signed(u)+' − ('+signed(v)+') = ')+'<b>'+signed(t.v)+'</b> м³/сут — '+(t.v>0?'приток, '+(receiver(t.i)?'совместный приток '+roman[route[1]]+' и '+roman[route[0]]:names[t.i===3?holeName():f[t.i]].toLowerCase()):t.v<0?(t.i===3?'утечка':'поглощение'):'нет обмена через перфорацию')
+}).join('<br>')
+let note=[]
+if(splitOn())note.push(splitSummary())
+if(tubing)note.push('Баланс по пластам рассчитан по сумме расходов в НКТ и затрубье. Знак минус означает движение вниз. Затрубье закрыто на устье, пакера нет.')
+if(bubbles&&kind>0)note.push('При барботаже суди о притоке по среднему расходу. Отдельные пики прибора не означают новый работающий интервал.')
+if(joint())note.push('<b>'+combined()+'</b>. Вклад пласта '+roman[route[0]]+' учитывается только у перфорации '+roman[route[1]]+'. Вода в общем притоке двух пластов — '+fmt(100*(leak*fluid(route[0])[0]+q[route[1]]*fluid(route[1])[0])/(leak+q[route[1]]))+'%.')
+else if(path)note.push(paths[path]+' · '+leak+' м³/сут. Перфорация обоих пластов закрыта. Вода за колонной влияет на температуру и не добавляется к расходу в стволе.')
+if(linked())note.push('<b>'+routeText()+'</b>. По каналу и через отверстие проходит один и тот же расход '+hq+' м³/сут. Перфорация пласта '+roman[linkLayer]+' закрыта. На расходограмме вклад канала учитывается один раз на глубине дефекта.'+(overlap?' Здесь также работает перфорация другого пласта.':''))
+else if(hole)note.push('Дефект на '+fmt(2000+hz)+' м даёт отдельный вклад '+signed(kind*hq)+' м³/сут.'+(overlap?' Здесь дефект совпадает с работающей перфорацией. На расходограмме видна сумма потоков.':''))
+if(!net)note.push('В стволе нет движения.')
+if(!note.length)note.push(net<0?'При движении вниз холодная вода нагревается. На принимающих пластах модуль расхода уменьшается.':'Иди снизу вверх и складывай притоки. При одинаковом составе ступень расхода возможна без изменения влагомера.')
+return '<details open><summary>Баланс по глубине</summary><p>'+rows+'</p><b>Итого у устья '+signed(net)+' м³/сут</b><div class="note">'+note.join('<br>')+'</div></details><small>Геотерма соответствует полному покою. Допущения — в справочнике.</small>'}
+mode(0)
+</script>
+</html>
